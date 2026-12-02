@@ -123,7 +123,7 @@ All scripts (Python; versions pinned), intermediate objects, and figure code are
 # 6. Data availability
 - GSE168243: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE168243 (Nguyen et al., eLife 2021)
 - GSE165816: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE165816 (Theocharidis et al., Nat Commun 2022)
-- Analysis code, QC tables, intermediate derived tables, figure code, and the full sensitivity-analysis output (D2s_sensitivity_summary.csv): https://github.com/yyx-4113/piezo1-dfu-reanalysis (tag v0.2.1; SHA256SUMS.txt provided; will be made public upon acceptance).
+- Analysis code, QC tables, intermediate derived tables, figure code, and the full sensitivity-analysis output (D2s_sensitivity_summary.csv): https://github.com/yyx-4113/piezo1-dfu-reanalysis (tag v0.2.2; SHA256SUMS.txt provided; Release asset piezo1-dfu-reanalysis-v0.2.2.zip attached; will be made public upon acceptance).
 
 # 7. References（投稿前逐条回原文核实；未核实条目标注）
 1. Wang S, Li Y, Han Y, et al. The Piezo1-Ca2+-PI3K/Akt signaling axis as a context-dependent mechanotransduction node during skin wound healing. iScience. 2026.（二手综述页转引，**须回原文**）
