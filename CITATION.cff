@@ -12,7 +12,7 @@ authors:
     affiliation: >-
       The Second Affiliated Hospital of Fujian University of Traditional
       Chinese Medicine, Fuzhou, Fujian 350003, China
-version: v0.7.0
+version: v0.8.4
 date-released: 2026-12-03
 license: MIT
 repository-code: https://github.com/yyx-4113/piezo1-dfu-reanalysis

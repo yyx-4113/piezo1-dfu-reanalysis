@@ -1,0 +1,2 @@
+test,statistic,p,n_samples,n_healer,n_nonhealer,n_other,median_rho
+S7b_spearman_all33_descriptive,170.0,0.04842899041250348,33,9,5,19,0.017984947953055778

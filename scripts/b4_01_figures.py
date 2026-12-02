@@ -391,7 +391,7 @@ def main() -> None:
     specs = [
         (0, 0, "piezo1_frac_all", "PIEZO1+ fraction\n(all fibroblasts)", "A"),
         (0, 1, "piezo1_frac_nonprolif", "PIEZO1+ fraction\n(MKI67− cells)", "B"),
-        (0, 2, "arrest_in_piezo1pos", "Arrest score in\nPIEZO1+ fibroblasts", "C"),
+        (0, 2, "arrest_nonprolif", "Arrest score in\nMKI67− fibroblasts", "C"),
         (1, 0, "mki67_pos", "MKI67+ fraction", "D"),
         (1, 1, "sfrp1_pos", "SFRP1+ fraction\n(MKI67− cells)", "E"),
     ]
@@ -403,9 +403,9 @@ def main() -> None:
     # 摘要面板：期望值来自 D2s_sensitivity_summary.csv，不硬编码
     axs = fig.add_subplot(gs[1, 2])
     axs.axis("off")
-    axs.set_title("Sensitivity tests (S1–S8)", fontsize=8)
+    axs.set_title("Sensitivity tests (5 of 14)", fontsize=8)
     rows = [
-        ("S1  PIEZO1+ fraction", "S1b_piezo1_frac_all_nonhealer_vs_healer"),
+        ("S1b PIEZO1+ fraction", "S1b_piezo1_frac_all_nonhealer_vs_healer"),
         ("S3  Arrest (MKI67−)", "S3_arrest_nonprolif_nonhealer_vs_healer"),
         ("S5  SFRP1+ (MKI67−)", "S5_sfrp1_posfrac_nonprolif_nonhealer_vs_healer"),
         ("S6  MKI67+ fraction", "S6_mki67_posfrac_all_nonhealer_vs_healer"),

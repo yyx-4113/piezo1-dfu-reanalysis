@@ -1,4 +1,4 @@
-# MANIFEST — piezo1-dfu-reanalysis v0.7.0
+# MANIFEST — piezo1-dfu-reanalysis v0.8.4
 
 Every tracked file with its role. Checksums in `SHA256SUMS.txt`.
 Regenerate with: `git ls-files | grep -v '^SHA256SUMS.txt$' | xargs -d '\n' sha256sum > SHA256SUMS.txt` (from repo root, bash).
@@ -41,6 +41,7 @@ All text outputs are LF-terminated by construction.
 | `D2_paired_senescence_scores.csv`, `D2_senescence_by_piezo1_per_sample.csv` | paired within-sample scores |
 | **`D2s_sensitivity_summary.csv`** | **all fourteen tests with p and joint BH q (Table S4 source; the sole source of every q value quoted in the manuscript; headline q = 0.028)** |
 | `D2s_per_sample_combined.csv`, `D2s_condition_means.csv` | per-sample combined sensitivity data |
+| `D2s_S7_all33_descriptive.csv` | S7 computed on all 33 samples (signed-rank p = 0.048). **Descriptive only: outside the BH family**, because 19 of the 33 samples carry no healing outcome. The corrected family uses the 14 DFU samples (p = 0.020, q = 0.095) |
 | `D3_receptor_expr_per_sample.csv` | receptor expression audit (b2 side) |
 
 ## output/b3/ — interaction tables
@@ -108,7 +109,7 @@ All text outputs are LF-terminated by construction.
 
 ## manuscript/
 
-`piezo1-dfu-reanalysis-manuscript_v0.7.0.md` — current manuscript source (adds the external single-cell replication attempt; Sections 2.8, 3.6, 4.6, Figure S1, Table S7).
+`piezo1-dfu-reanalysis-manuscript_v0.8.4.md` — current manuscript source (PLOS ONE revision: unstructured abstract, v0.8.4 corrects the S7 sample scope, the 4-vs-3 minimum p, and four round-1 items that had not been applied; see audit notes 28–31 in the file header).
 `piezo1-dfu-reanalysis-manuscript_v0.5.md` — previous submission draft (bulk layer only), retained for audit.
 `piezo1-dfu-reanalysis-manuscript_v0.2.md` — earliest draft, retained for audit.
 

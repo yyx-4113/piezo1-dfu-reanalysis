@@ -147,8 +147,15 @@ def main() -> None:
                      median_healer=mh, median_nonhealer=mn))
     log.info("S6 MKI67+: nonhealer %.3f vs healer %.3f, p=%.4f", mn, mh, p)
 
-    # ---------- S7 样本级 Spearman(PIEZO1, arrest) 于 MKI67- 细胞 ----------
+    # ---------- S7 样本级 Spearman(PIEZO1, arrest) 于 MKI67- 细胞（限 DFU 两组） ----------
+    # v0.8.4 correction: the original loop walked all 33 samples (including 11 Healthy and
+    # 8 Diabetic_noUlcer) while recording only n_healer=9 / n_nonhealer=5. The signed-rank
+    # null is "median rho = 0" WITHIN a cohort; pooling 19 samples that carry no healing
+    # outcome both dilutes the estimate and breaks homogeneity with the other 13 tests in the
+    # BH family. Restricted to the 14 DFU samples here; the all-sample version is reported
+    # separately in Table S4 as a descriptive row and is NOT part of the correction family.
     rhos = []
+    DFU_ARMS = ("DFU_healer", "DFU_nonhealer")
     for gsm, sub in nonprolif.obs.groupby("gsm"):
         idx = sub.index
         if len(idx) < 30:
@@ -159,16 +166,31 @@ def main() -> None:
         r, _ = spearmanr(pz, ar)
         rhos.append(dict(gsm=gsm, condition=sub["condition"].iloc[0],
                          n=len(idx), spearman_piezo1_arrest=r))
-    rdf = pd.DataFrame(rhos)
+    rdf_all = pd.DataFrame(rhos)                       # 33 samples, descriptive only
+    rdf = rdf_all[rdf_all["condition"].isin(DFU_ARMS)].reset_index(drop=True)
+    if len(rdf) != 14:
+        raise SystemExit(f"S7: expected 14 DFU samples, got {len(rdf)}")
     stat, prho = wilcoxon(rdf["spearman_piezo1_arrest"])
     rows.append(dict(test="S7_spearman_piezo1_arrest_nonprolif_signedrank_vs0",
                      statistic=stat, p=prho, n_healer=int((rdf.condition == "DFU_healer").sum()),
                      n_nonhealer=int((rdf.condition == "DFU_nonhealer").sum()),
                      median_healer=float(rdf.loc[rdf.condition == "DFU_healer", "spearman_piezo1_arrest"].median()),
                      median_nonhealer=float(rdf.loc[rdf.condition == "DFU_nonhealer", "spearman_piezo1_arrest"].median())))
-    log.info("S7 median rho=%.3f, signed-rank p=%.4f (n=%d samples)",
-             rdf["spearman_piezo1_arrest"].median(), prho, len(rdf))
-    per_sample_frames.append(rdf)
+    log.info("S7 (DFU only, n=%d): median rho=%.3f, signed-rank p=%.4f",
+             len(rdf), rdf["spearman_piezo1_arrest"].median(), prho)
+    # per-sample table keeps all 33 rows so the merged table is unchanged
+    per_sample_frames.append(rdf_all)
+    # all-33 version: reported as a descriptive row, explicitly OUTSIDE the BH family
+    stat_all, p_all = wilcoxon(rdf_all["spearman_piezo1_arrest"])
+    pd.DataFrame([dict(test="S7b_spearman_all33_descriptive", statistic=stat_all, p=p_all,
+                       n_samples=len(rdf_all),
+                       n_healer=int((rdf_all.condition == "DFU_healer").sum()),
+                       n_nonhealer=int((rdf_all.condition == "DFU_nonhealer").sum()),
+                       n_other=int(len(rdf_all) - rdf_all.condition.isin(DFU_ARMS).sum()),
+                       median_rho=float(rdf_all["spearman_piezo1_arrest"].median()))]
+                 ).to_csv(OUT / "D2s_S7_all33_descriptive.csv", index=False, lineterminator="\n")
+    log.info("S7b (all %d samples, descriptive, outside BH family): signed-rank p=%.4f",
+             len(rdf_all), p_all)
 
     # ---------- S8 arrest 打分于 Piezo1+ 成纤维细胞（组间，b2_02 遗留检验正式化） ----------
     pp = fib[fib.obs["piezo1_pos"]].copy()

@@ -48,7 +48,7 @@ Raw data are **not** redistributed here (GEO download required; see below). Raw 
 │   ├── config.py, run_all.sh      # entry point (MAX_PER_SAMPLE = None, pinned versions)
 │   ├── scripts/                   # pipeline as executed on the 128-core instance
 │   └── output_full/               # full-run tables and figures + Table_S6_fullrun_sensitivity.csv
-├── manuscript/                    # manuscript source (Markdown, v0.7.0; earlier drafts retained)
+├── manuscript/                    # manuscript source (Markdown, v0.8.4; earlier drafts retained)
 ├── data/                          # (created by you) GEO downloads
 ├── MANIFEST.md                    # file inventory with roles
 ├── SHA256SUMS.txt                 # checksums of every tracked file

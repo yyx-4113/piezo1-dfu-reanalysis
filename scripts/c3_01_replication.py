@@ -256,14 +256,14 @@ def main() -> None:
     ps_cap = per_sample(fib_cap)
     ps_cap.to_csv(OUT / "c3_sample_scores_1200cap.csv", lineterminator="\n")
     r = two_group(ps_cap, "mean_arrest", "S-b: 1,200-cell cap copied from discovery cohort",
-                  "post hoc; cap was a memory constraint, not a design choice")
+                  "post hoc; the cap equalises cell numbers but could distort a per-sample mean")
     if r:
         sens.append(r)
 
     # S-c: 排除 H5（唯一 White-Hispanic 样本），检验人群均一性
     ps_noh5 = ps[ps.index != "GSM8278602"]
     r = two_group(ps_noh5, "mean_arrest", "S-c: excluding H5 (White-Hispanic)",
-                  "post hoc; 4 vs 3, min achievable p = 0.114")
+                  "post hoc; 4 vs 3, min achievable p = 0.057 (2/35, two-sided exact)")
     if r:
         sens.append(r)
 
