@@ -84,7 +84,7 @@ Proliferating fibroblasts were defined as MKI67-positive cells (the MKI67-positi
 The statistical unit was the biological sample (donor/preparation for DRG; patient/sample for DFU). Group comparisons: two-sided Mann–Whitney U; paired within-sample comparisons: Wilcoxon signed-rank; multi-group: Kruskal–Wallis. No cell-level inference was performed at any point. Full audit trail: seeded pipeline (seed 12345), per-sample QC tables, and intermediate objects retained in the public repository.
 
 ## 2.6 Reproducibility
-All scripts (Python; versions pinned), derived tables, figure code, the full sensitivity-analysis output and checksums are available at https://github.com/yyx-4113/piezo1-dfu-reanalysis (tag v0.2.4; SHA256SUMS.txt; Release asset piezo1-dfu-reanalysis-v0.2.4.zip). The repository is private during review and will be made public upon acceptance.
+All scripts (Python; versions pinned), derived tables, figure code, the full sensitivity-analysis output and checksums are available at https://github.com/yyx-4113/piezo1-dfu-reanalysis (tag v0.5.0; SHA256SUMS.txt; Release asset piezo1-dfu-reanalysis-v0.5.0.zip). The repository is private during review and will be made public upon acceptance.
 
 ## 2.7 Independent bulk validation
 
@@ -170,7 +170,7 @@ Non-healing DFUs show attenuation, not accumulation, of senescence-associated tr
 - GSE134431: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE134431 (Sawaya et al., Nat Commun 2020)
 - GSE143735: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE143735 (Theocharidis et al., Diabetes 2020)
 - GSE269483: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE269483 (Wang et al., Front Endocrinol 2024; BioProject PRJNA1122122)
-- Analysis code, QC tables, intermediate derived tables, figure code, and the full sensitivity-analysis output (D2s_sensitivity_summary.csv): https://github.com/yyx-4113/piezo1-dfu-reanalysis (tag v0.2.4; SHA256SUMS.txt provided; Release asset piezo1-dfu-reanalysis-v0.2.4.zip attached; will be made public upon acceptance).
+- Analysis code, QC tables, intermediate derived tables, figure code, and the full sensitivity-analysis output (D2s_sensitivity_summary.csv): https://github.com/yyx-4113/piezo1-dfu-reanalysis (tag v0.5.0; SHA256SUMS.txt provided; Release asset piezo1-dfu-reanalysis-v0.5.0.zip attached; will be made public upon acceptance).
 
 # 7. References (all 15 verified against PubMed/GEO/CrossRef on 2026-12-02; DOI and PMID supplied)
 1. Wang S, Li Y, Han Y, et al. The Piezo1-Ca2+-PI3K/Akt signaling axis as a context-dependent mechanotransduction node during skin wound healing. iScience. 2026;29(5):115598. doi:10.1016/j.isci.2026.115598. PMID: 42063549.
