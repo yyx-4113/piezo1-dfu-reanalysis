@@ -1,0 +1,88 @@
+# GitHub 归档操作手册（piezo1-dfu-reanalysis）
+
+> 本地复现包已就绪并打好 tag。本手册指导把仓库推到 GitHub `yyx-4113/piezo1-dfu-reanalysis` 并发布 Release。
+> 全程约 10 分钟。注意：**用科研账号 `yyx-4113`，不要用早年课程作业账号 `yongxinyang`**。
+
+## 前置条件
+
+- 浏览器已登录 GitHub 账号 `yyx-4113`
+- 本机 git 已配置（或按第 3 步临时指定 author）
+
+## 1. 在 GitHub 网页创建空仓库
+
+1. 打开 https://github.com/new
+2. Repository name: `piezo1-dfu-reanalysis`
+3. 选 **Private**（投稿前先私有；接受后或装订 MANIFEST 校验和时转 Public）
+4. **不要**勾选任何初始化选项（README/.gitignore/license 都不勾——本地已有）
+5. Create repository
+
+## 2. 本地推送（在 `piezo1-dfu-reanalysis/` 目录下执行）
+
+```bash
+cd "D:/2026.11/机械应力下神经成纤维细胞，伤口难愈合/piezo1-dfu-reanalysis"
+git remote add origin https://github.com/yyx-4113/piezo1-dfu-reanalysis.git
+git push -u origin main
+git push origin v0.2.0
+```
+
+若 git 未配置身份，加 `-c` 参数或先全局配置：
+
+```bash
+git config --global user.name "Yongxin Yang"
+git config --global user.email "960856791@qq.com"
+```
+
+## 3. 验证 Release 工作流
+
+1. 推送 tag 后打开 https://github.com/yyx-4113/piezo1-dfu-reanalysis/actions
+2. "Release artifacts" 工作流应运行 ~30 秒后变绿
+3. 到 Releases 页确认 zip 附件已挂上（含 scripts/output/manifest/manuscript）
+4. 若工作流失败：进 Actions 查看日志，常见原因是 `SHA256SUMS.txt` 与文件不一致——重新执行第 4 步的校验和生成后再推
+
+## 4. 校验和维护
+
+```bash
+# 校验当前文件与清单一致（应全部 OK）
+sha256sum -c SHA256SUMS.txt
+
+# 修改任何文件后重新生成清单并提交
+sha256sum $(git ls-files) > SHA256SUMS.txt
+git add -A && git commit -m "update artifacts"
+git tag v0.2.x   # 递增版本号
+git push origin main --tags
+```
+
+## 5. 手稿数据可用性声明（DAS）联动
+
+投稿时手稿 §6 Data availability 写入**实名仓库 URL**：
+
+```
+https://github.com/yyx-4113/piezo1-dfu-reanalysis (tag v0.2.0, SHA256SUMS.txt provided)
+```
+
+- 禁止写 "available on request"
+- 接受后：仓库转 Public + 确认 Release zip 完整 + 如期刊要求再补 Zenodo DOI（Zenodo 会给独立 DOI，引用时仓库 URL 与 Zenodo DOI 并列）
+
+## 6. 投稿目标（2026-12-02 在线核实）
+
+| | 首选 PeerJ | 备选 BMC Medical Genomics |
+|---|---|---|
+| IF (2025, 官方) | 2.9（peerj.com 官方页） | 2.6（官方页） |
+| 分区 | 中科院生物学 3 区 / JCR Q2（第三方转引） | 中科院医学 4 区 / JCR Q2（第三方转引） |
+| APC | $2155（官方页） | ~$3,290（JournalCompass/Crossref 转引，**官方页未见直接数字，投稿前在 Publishing model 页复核**） |
+| 评审取向 | 官方明确"按方法学严谨性而非新颖性/影响力评审"——与再分析稿完全契合 | BMC 系列"科学有效即可发表"，但社区反馈纯生信无验证队列拒稿风险较高 |
+| 摘要限制 | 500 词 / 3000 字符，须 **Background. / Methods. / Results. / Conclusions.** 粗体分段 | APA 式结构化摘要 |
+| 投稿入口 | **https://peerj.com/new/**（官方页 Submit article 按钮直达，2026-12-02 实测） | 经期刊主页 Submit manuscript 按钮（BMC 系列已迁 SNAPP；URL 以下单后登录页自述刊名为准） |
+| 格式要点 | 图须单独文件上传、分图标 A/B/C（字母）；Methods 在 Results 之前（**v0.2 手稿需调序**）；参考文献样式随意 | 图单独文件；Methods 前置同上 |
+
+**投稿顺序建议**：PeerJ（若被拒按审稿意见升级敏感性分析/外部验证后转 BMC Medical Genomics）。
+
+## 7. 投稿前最后检查清单（本仓库范围内）
+
+- [ ] `sha256sum -c SHA256SUMS.txt` 全部 OK
+- [ ] Release 工作流绿色，zip 附件可下载
+- [ ] 手稿 §6 已填实名仓库 URL + tag
+- [ ] v0.2 手稿调序：Methods 移到 Results 前（PeerJ 标准节序）
+- [ ] 摘要改写为 PeerJ 四段粗体小标题格式（当前 ~250 词 < 500 上限，够用）
+- [ ] 图文件按 `Figure1.png`… 命名上传、分图标签 A/B/C
+- [ ] VGF 修复文献核实 + 参考文献 1–5 回原文（手稿内已标注）

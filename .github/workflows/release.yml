@@ -1,0 +1,29 @@
+name: Release artifacts
+
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Verify checksums
+        run: |
+          sha256sum -c SHA256SUMS.txt
+
+      - name: Zip artifacts
+        run: |
+          zip -r piezo1-dfu-reanalysis-${{ github.ref_name }}.zip scripts output manuscript MANIFEST.md SHA256SUMS.txt CITATION.cff LICENSE README.md author_verification_statement.md
+
+      - name: Create GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          files: piezo1-dfu-reanalysis-${{ github.ref_name }}.zip
+          generate_release_notes: true

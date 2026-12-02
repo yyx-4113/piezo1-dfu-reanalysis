@@ -1,0 +1,51 @@
+cff-version: 1.2.0
+message: >-
+  If you use this reanalysis pipeline or its derived tables, please cite
+  the manuscript and the two source GEO datasets.
+title: >-
+  Attenuated senescence-associated programmes in Piezo1-positive
+  fibroblasts of non-healing diabetic foot ulcers: a single-cell
+  reanalysis integrating human DRG neuropeptide mapping
+authors:
+  - family-names: Yang
+    given-names: Yongxin
+    orcid: https://orcid.org/0009-0004-9698-6552
+    affiliation: >-
+      The Second Affiliated Hospital of Fujian University of Traditional
+      Chinese Medicine, Fuzhou, Fujian 350003, China
+version: v0.2.0
+date-released: 2026-12-02
+license: MIT
+repository-code: https://github.com/yyx-4113/piezo1-dfu-reanalysis
+keywords:
+  - Piezo1
+  - diabetic foot ulcer
+  - fibroblast
+  - cellular senescence
+  - mechanotransduction
+  - neuropeptide
+  - single-cell RNA sequencing
+  - reanalysis
+references:
+  - type: dataset
+    title: >-
+      Single-nucleus transcriptomic analysis of human dorsal root ganglion
+      neurons (GSE168243)
+    authors:
+      - family-names: Nguyen
+        given-names: M.
+      - family-names: Ryba
+        given-names: N.
+      - family-names: Davidson
+        given-names: S.
+    year: 2021
+    doi: 10.7554/eLife.71752
+  - type: dataset
+    title: >-
+      Single cell transcriptomic landscape of diabetic foot ulcers
+      (GSE165816)
+    authors:
+      - family-names: Theocharidis
+        given-names: G.
+    year: 2022
+    doi: 10.1038/s41467-022-28184-w

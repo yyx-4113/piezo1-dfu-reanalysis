@@ -1,0 +1,34 @@
+gsm,title,tissue,disease,condition
+GSM5050522,G1A: Foot skin of Diabetic subject without DFU,Foot skin,Non-DFU Diabetic,Diabetic_noUlcer
+GSM5050523,G2: Foot skin of subject with healing DFU,Foot skin,DFU-healer,DFU_healer
+GSM5050524,G2A: Foot skin of Diabetic subject without DFU,Foot skin,Non-DFU Diabetic,Diabetic_noUlcer
+GSM5050525,G3: Foot skin of Diabetic subject without DFU,Foot skin,Non-DFU Diabetic,Diabetic_noUlcer
+GSM5050526,G3A: Foot skin of Diabetic subject without DFU,Foot skin,Non-DFU Diabetic,Diabetic_noUlcer
+GSM5050527,G4: Foot skin of subject with healing DFU,Foot skin,DFU-healer,DFU_healer
+GSM5050529,G5: Foot skin of Diabetic subject without DFU,Foot skin,Non-DFU Diabetic,Diabetic_noUlcer
+GSM5050530,G6: Foot skin of subject with non-healing DFU,Foot skin,DFU-nonhealer,DFU_nonhealer
+GSM5050531,G7: Foot skin of subject with healing DFU,Foot skin,DFU-healer,DFU_healer
+GSM5050532,G8: Foot skin of subject with healing DFU,Foot skin,DFU-healer,DFU_healer
+GSM5050533,G9: Foot skin of subject with non-healing DFU,Foot skin,DFU-nonhealer,DFU_nonhealer
+GSM5050534,G10: Foot skin of Healthy non-diabetic subject,Foot skin,Non-diabetic,Healthy
+GSM5050538,G14: Foot skin of Healthy non-diabetic subject,Foot skin,Non-diabetic,Healthy
+GSM5050539,G15: Foot skin of subject with healing DFU,Foot skin,DFU-healer,DFU_healer
+GSM5050540,G16: Foot skin of Healthy non-diabetic subject,Foot skin,Non-diabetic,Healthy
+GSM5050547,G23: Foot skin of subject with healing DFU,Foot skin,DFU-healer,DFU_healer
+GSM5050548,G24: Foot skin of Healthy non-diabetic subject,Foot skin,Non-diabetic,Healthy
+GSM5050552,G28: Foot skin of Healthy non-diabetic subject,Foot skin,Non-diabetic,Healthy
+GSM5050555,G31: Foot skin of Healthy non-diabetic subject,Foot skin,Non-diabetic,Healthy
+GSM5050556,G32: Foot skin of Healthy non-diabetic subject,Foot skin,Non-diabetic,Healthy
+GSM5050557,G33: Foot skin of subject with non-healing DFU,Foot skin,DFU-nonhealer,DFU_nonhealer
+GSM5050558,G34: Foot skin of subject with non-healing DFU,Foot skin,DFU-nonhealer,DFU_nonhealer
+GSM5050562,G38: Foot skin of Diabetic subject without DFU,Foot skin,Non-DFU Diabetic,Diabetic_noUlcer
+GSM5050563,G39: Foot skin of subject with non-healing DFU,Foot skin,DFU-nonhealer,DFU_nonhealer
+GSM5050564,G40: Foot skin of Healthy non-diabetic subject,Foot skin,Non-diabetic,Healthy
+GSM5050565,G41: Foot skin of Diabetic subject without DFU,Foot skin,Non-DFU Diabetic,Diabetic_noUlcer
+GSM5050566,G42: Foot skin of subject with healing DFU,Foot skin,DFU-healer,DFU_healer
+GSM5050567,G43: Foot skin of Healthy non-diabetic subject,Foot skin,Non-diabetic,Healthy
+GSM5050568,G44: Foot skin of Healthy non-diabetic subject,Foot skin,Non-diabetic,Healthy
+GSM5050569,G45: Foot skin of subject with healing DFU,Foot skin,DFU-healer,DFU_healer
+GSM5050570,G46: Foot skin of Diabetic subject without DFU,Foot skin,Non-DFU Diabetic,Diabetic_noUlcer
+GSM5050573,G49: Foot skin of subject with healing DFU,Foot skin,DFU-healer,DFU_healer
+GSM5050574,G50: Foot skin of Healthy non-diabetic subject,Foot skin,Non-diabetic,Healthy

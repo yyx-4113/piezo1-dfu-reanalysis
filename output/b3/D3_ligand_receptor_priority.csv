@@ -1,0 +1,11 @@
+ligand,pathway,receptor,drn_piezo1_pos_n,drn_piezo1_ligand_both_n,drn_piezo1_ligand_both_frac,fib_receptor_pos_frac,fib_receptor_mean_log1p
+CALCA,CGRP,RAMP1,38,21,0.553,0.073,0.089
+CALCA,CGRP,CALCRL,38,21,0.553,0.044,0.039
+TAC1,Substance P,TACR1,38,21,0.553,0.0,
+NPPB,NPPB,NPR3,38,4,0.105,0.062,0.061
+NGF,NGF,NTRK1,38,2,0.053,0.0,
+BDNF,BDNF,NTRK2,38,7,0.184,0.329,0.446
+GDNF,GDNF,GFRA1,38,0,0.0,0.0,
+GDNF,GDNF,RET,38,0,0.0,0.0,
+VGF,VGF,NTRK2,38,22,0.579,0.329,0.446
+VGF,VGF,NTRK1,38,22,0.579,0.0,
