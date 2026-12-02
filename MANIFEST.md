@@ -1,4 +1,4 @@
-# MANIFEST — piezo1-dfu-reanalysis v0.5.0
+# MANIFEST — piezo1-dfu-reanalysis v0.5.1
 
 Every tracked file with its role. Checksums in `SHA256SUMS.txt`.
 Regenerate with: `sha256sum $(git ls-files) > SHA256SUMS.txt` (from repo root, bash).
@@ -17,7 +17,6 @@ Regenerate with: `sha256sum $(git ls-files) > SHA256SUMS.txt` (from repo root, b
 | `c0_fetch_range.py` | GEO supplementary-file downloader (64-KB range requests; tolerates proxies that ignore `Range`) | 2.7 |
 | `c1_bulk_validation.py` | Three independent bulk cohorts: symbol/Ensembl mapping, MWU + bootstrap CI (two-group) and exact signed-rank (paired), within-cohort BH, direction concordance, exploratory adjusted models | 2.7, 3.5 |
 | `c2_bulk_figure.py` | Figure 5 (bulk-validation panels) | 8 |
-| `d1_geomx_spatial.py` | Exploratory GeoMx spatial re-analysis of GSE166120 (Figure 6; **not referenced by the manuscript**) | — |
 
 ## output/b1/ — DRG derived tables
 
@@ -62,7 +61,14 @@ Regenerate with: `sha256sum $(git ls-files) > SHA256SUMS.txt` (from repo root, b
 
 ## output/figures/ — publication figures
 
-`Fig1_dataset_overview`, `Fig2_drg_neuropeptide_axes`, `Fig3_fibroblast_states`, `Fig4_senescence_sensitivity`, `Fig5_bulk_validation`, `Fig6_geomx_spatial` — each as PNG (300 dpi) + PDF (vector). Fig6 is exploratory and is not cited in the manuscript.
+`Fig1_dataset_overview`, `Fig2_drg_neuropeptide_axes`, `Fig3_fibroblast_states`, `Fig4_senescence_sensitivity`, `Fig5_bulk_validation` — each as PNG (300 dpi) + PDF (vector). **Five figures; this is the complete submission figure set.**
+
+## Excluded from this package
+
+| Artefact | Reason |
+|---|---|
+| `Fig6_geomx_spatial` (PNG/PDF) and `d1_geomx_spatial.py` | Exploratory GeoMx re-analysis of GSE166120 (23 ROIs, 2 vs 2 subjects). Never cited in the manuscript; removed from the submission package in v0.5.1 so that the figure set ends at Fig5. Archived outside the repository in the project `exploratory/` directory; working script `bioinfo/scripts/d1_geomx_spatial.py`, full report `bioinfo/reports/d1_geomx_spatial_report_v0.1.md`. Still present in the historical tag `v0.5.0`. |
+| `output/d1/` tables | Same GeoMx analysis; not part of the manuscript's derived tables. |
 
 ## manuscript/
 

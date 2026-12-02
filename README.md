@@ -34,13 +34,12 @@ Raw data are **not** redistributed here (GEO download required; see below). Raw 
 │   ├── c0_fetch_range.py          # GEO supplementary downloader (proxy-truncation resistant)
 │   ├── c1_bulk_validation.py      # three independent bulk cohorts: PIEZO1/VGF/NTRK2 vs healing
 │   ├── c2_bulk_figure.py          # Fig5 bulk-validation figure
-│   └── d1_geomx_spatial.py        # exploratory GeoMx spatial re-analysis (Fig6; not in manuscript)
 ├── output/
 │   ├── b1/                        # DRG QC tables, annotation counts, D1 co-expression tables
 │   ├── b2/                        # DFU QC tables, D2 tables, sensitivity-analysis summary
 │   ├── b3/                        # D3 ligand–receptor priority tables
 │   ├── c1/                        # bulk expression, MWU/signed-rank/BH tables, paired deltas, adjusted models
-│   └── figures/                   # Fig1–Fig6 (300-dpi PNG + vector PDF)
+│   └── figures/                   # Fig1–Fig5 (300-dpi PNG + vector PDF)
 ├── manuscript/                    # manuscript source (Markdown, v0.5)
 ├── data/                          # (created by you) GEO downloads
 ├── MANIFEST.md                    # file inventory with roles

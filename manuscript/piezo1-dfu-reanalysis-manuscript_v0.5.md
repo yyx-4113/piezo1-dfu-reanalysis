@@ -7,7 +7,7 @@
 #   (GSE134431, GSE143735, GSE269483; new Section 2.7, 3.5, 4.5; Figure 5; Table S5; refs 13-15);
 #   abstract updated; Figure 4 legend corrected to the actual six panels (A-F); data availability extended.
 #   Single-cell results and all v0.4 statistics unchanged.
-# Reproducibility package: https://github.com/yyx-4113/piezo1-dfu-reanalysis (tag v0.5.0; SHA256SUMS.txt)
+# Reproducibility package: https://github.com/yyx-4113/piezo1-dfu-reanalysis (tag v0.5.1; SHA256SUMS.txt)
 #
 # Audit notes (inherited from v0.2/v0.4 — all corrections evidence-based):
 # (1) v0.1 headline statistic was a mis-attribution. Correct v0.2 value: two-sided Mann–Whitney
@@ -33,6 +33,10 @@
 #     All identifiers were re-verified against MyGene.info on 2026-12-02.
 # (7) GSE143735 transfer failed repeatedly at the per-sample file level (truncated gzip); the
 #     series-level RAW archive was used instead and all 13 count files verified with gzip -t.
+# (8) The submission figure set is Fig1–Fig5 only. The exploratory GeoMx figure of GSE166120
+#     (Fig6, 2 vs 2 subjects, PIEZO1/VGF not on the panel) was never cited in the text and has been
+#     removed from the reproducibility package in v0.5.1; it survives only outside the repository
+#     (project exploratory/ directory) for grant preliminary data. No figure renumbering was needed.
 #
 # Remaining pre-submission items: cover letter; regenerate DOCX from this v0.5 file;
 #   optional cloud re-run without downsampling (8 GB local RAM constraint disclosed in Methods).
@@ -84,7 +88,7 @@ Proliferating fibroblasts were defined as MKI67-positive cells (the MKI67-positi
 The statistical unit was the biological sample (donor/preparation for DRG; patient/sample for DFU). Group comparisons: two-sided Mann–Whitney U; paired within-sample comparisons: Wilcoxon signed-rank; multi-group: Kruskal–Wallis. No cell-level inference was performed at any point. Full audit trail: seeded pipeline (seed 12345), per-sample QC tables, and intermediate objects retained in the public repository.
 
 ## 2.6 Reproducibility
-All scripts (Python; versions pinned), derived tables, figure code, the full sensitivity-analysis output and checksums are available at https://github.com/yyx-4113/piezo1-dfu-reanalysis (tag v0.5.0; SHA256SUMS.txt; Release asset piezo1-dfu-reanalysis-v0.5.0.zip). The repository is private during review and will be made public upon acceptance.
+All scripts (Python; versions pinned), derived tables, figure code, the full sensitivity-analysis output and checksums are available at https://github.com/yyx-4113/piezo1-dfu-reanalysis (tag v0.5.1; SHA256SUMS.txt; Release asset piezo1-dfu-reanalysis-v0.5.1.zip). The repository is private during review and will be made public upon acceptance.
 
 ## 2.7 Independent bulk validation
 
@@ -170,7 +174,7 @@ Non-healing DFUs show attenuation, not accumulation, of senescence-associated tr
 - GSE134431: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE134431 (Sawaya et al., Nat Commun 2020)
 - GSE143735: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE143735 (Theocharidis et al., Diabetes 2020)
 - GSE269483: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE269483 (Wang et al., Front Endocrinol 2024; BioProject PRJNA1122122)
-- Analysis code, QC tables, intermediate derived tables, figure code, and the full sensitivity-analysis output (D2s_sensitivity_summary.csv): https://github.com/yyx-4113/piezo1-dfu-reanalysis (tag v0.5.0; SHA256SUMS.txt provided; Release asset piezo1-dfu-reanalysis-v0.5.0.zip attached; will be made public upon acceptance).
+- Analysis code, QC tables, intermediate derived tables, figure code, and the full sensitivity-analysis output (D2s_sensitivity_summary.csv): https://github.com/yyx-4113/piezo1-dfu-reanalysis (tag v0.5.1; SHA256SUMS.txt provided; Release asset piezo1-dfu-reanalysis-v0.5.1.zip attached; will be made public upon acceptance).
 
 # 7. References (all 15 verified against PubMed/GEO/CrossRef on 2026-12-02; DOI and PMID supplied)
 1. Wang S, Li Y, Han Y, et al. The Piezo1-Ca2+-PI3K/Akt signaling axis as a context-dependent mechanotransduction node during skin wound healing. iScience. 2026;29(5):115598. doi:10.1016/j.isci.2026.115598. PMID: 42063549.
