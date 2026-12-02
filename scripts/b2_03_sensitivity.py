@@ -180,19 +180,19 @@ def main() -> None:
     # ---------- 汇总 + BH 校正 ----------
     summ = pd.DataFrame(rows)
     summ["q_BH"] = false_discovery_control(summ["p"].values, method="bh")
-    summ.to_csv(OUT / "D2s_sensitivity_summary.csv", index=False)
+    summ.to_csv(OUT / "D2s_sensitivity_summary.csv", index=False, lineterminator="\n")
 
     # 合并 per-sample 表（以 gsm+condition 为键逐列合并）
     merged = None
     for f in per_sample_frames:
         merged = f if merged is None else merged.merge(f, on=["gsm", "condition"], how="outer")
-    merged.to_csv(OUT / "D2s_per_sample_combined.csv", index=False)
+    merged.to_csv(OUT / "D2s_per_sample_combined.csv", index=False, lineterminator="\n")
 
     # 条件均值速览
     view = merged.groupby("condition")[[c for c in merged.columns
                                         if c not in ("gsm", "condition")]].mean(numeric_only=True).round(3)
     view = view.reindex([c for c in COND_ORDER if c in view.index])
-    view.to_csv(OUT / "D2s_condition_means.csv")
+    view.to_csv(OUT / "D2s_condition_means.csv", lineterminator="\n")
     log.info("Condition means:\n%s", view.to_string())
     log.info("DONE b2_03 — primary gate: S1/S2/S3 with q_BH")
 

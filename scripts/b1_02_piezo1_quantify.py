@@ -66,7 +66,7 @@ def main() -> None:
     s = adata.obs[score_cols]
     top2 = s.apply(lambda r: r.nlargest(2).diff().abs().iloc[1], axis=1)
     adata.obs.loc[top2 < 0.2, "annot"] = "Ambiguous"
-    adata.obs["annot"].value_counts().to_csv(OUT / "annotation_counts.csv")
+    adata.obs["annot"].value_counts().to_csv(OUT / "annotation_counts.csv", lineterminator="\n")
     log.info("Annotation summary:\n%s", adata.obs["annot"].value_counts().to_string())
 
     # ---------- T2 PIEZO1 vs PIEZO2 定量（决策点 D1） ----------
@@ -88,10 +88,10 @@ def main() -> None:
     # 统计单位 = prep（供体×制备），细胞取均值后再汇总
     per_prep = (qdf.groupby(["gene", "annot", "prep"])["positive"].mean()
                 .reset_index())
-    per_prep.to_csv(OUT / "D1_piezo_positive_per_prep.csv", index=False)
+    per_prep.to_csv(OUT / "D1_piezo_positive_per_prep.csv", index=False, lineterminator="\n")
     final = (per_prep.groupby(["gene", "annot"])["positive"]
              .agg(["mean", "std", "count"]).round(4))
-    final.to_csv(OUT / "D1_piezo_positive_summary.csv")
+    final.to_csv(OUT / "D1_piezo_positive_summary.csv", lineterminator="\n")
     log.info("D1 summary:\n%s", final.to_string())
 
     # ---------- T3 共表达（决策点 D1 辅助） ----------
@@ -119,7 +119,7 @@ def main() -> None:
                            "piezo1_peptide_receptor_all3_n":
                                int((both & (vr > 0)).sum()) if vr is not None else np.nan})
     if co:
-        pd.DataFrame(co).to_csv(OUT / "D1_coexpression_piezo1_neuropeptides.csv", index=False)
+        pd.DataFrame(co).to_csv(OUT / "D1_coexpression_piezo1_neuropeptides.csv", index=False, lineterminator="\n")
         log.info("Co-expression table written.")
 
     adata.write_h5ad(OUT / "hDRG_annotated.h5ad")

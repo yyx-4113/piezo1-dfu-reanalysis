@@ -69,7 +69,7 @@ def main() -> None:
     qc_before = adata.obs.groupby("prep_id")[
         ["n_genes_by_counts", "total_counts", "pct_counts_mt"]
     ].median()
-    qc_before.to_csv(OUT / "qc_stats_per_prep_before.csv")
+    qc_before.to_csv(OUT / "qc_stats_per_prep_before.csv", lineterminator="\n")
     log.info("QC medians per prep:\n%s", qc_before)
 
     adata = adata[(adata.obs["n_genes_by_counts"] > 200)
@@ -78,7 +78,7 @@ def main() -> None:
                   & (adata.obs["total_counts"] > 500)].copy()
     log.info("Nuclei after QC: %d", adata.n_obs)
     adata.obs[["n_genes_by_counts", "total_counts", "pct_counts_mt", "prep_id"]].to_csv(
-        OUT / "qc_per_cell_after.csv")
+        OUT / "qc_per_cell_after.csv", lineterminator="\n")
 
     # ---------- 归一化与降维 ----------
     sc.pp.normalize_total(adata, target_sum=1e4)
@@ -112,14 +112,14 @@ def main() -> None:
     md = pd.DataFrame(Xr, columns=markers_in, index=adata.obs_names)
     md["leiden"] = adata.obs["leiden"].values
     avg = md.groupby("leiden").mean().round(3)
-    avg.to_csv(OUT / "marker_avg_expr_by_cluster.csv")
+    avg.to_csv(OUT / "marker_avg_expr_by_cluster.csv", lineterminator="\n")
     log.info("Marker means (log1p):\n%s", avg.loc[:, ["PIEZO1", "PIEZO2", "CALCA", "SCN10A", "MPZ"]].to_string())
 
     pos_rate = {}
     for m in ["PIEZO1", "PIEZO2"]:
         if m in markers_in:
             pos_rate[m] = (md[m] > 0).groupby(adata.obs["leiden"].values).mean().round(4)
-    pd.DataFrame(pos_rate).to_csv(OUT / "piezo1_piezo2_positive_rate_by_cluster.csv")
+    pd.DataFrame(pos_rate).to_csv(OUT / "piezo1_piezo2_positive_rate_by_cluster.csv", lineterminator="\n")
 
     log.info("DONE b1_01 — next: b1_02 annotation & PIEZO1 quantification")
 

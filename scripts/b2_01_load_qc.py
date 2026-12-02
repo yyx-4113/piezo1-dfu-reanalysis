@@ -79,7 +79,7 @@ def main() -> None:
         "DFU-nonhealer": "DFU_nonhealer",
     })
     log.info("Foot-skin samples:\n%s", foot["condition"].value_counts().to_string())
-    foot.to_csv(OUT / "b2_foot_sample_metadata.csv", index=False)
+    foot.to_csv(OUT / "b2_foot_sample_metadata.csv", index=False, lineterminator="\n")
 
     # 文件索引：GSM -> csv 路径
     def sample_file(row):
@@ -103,7 +103,7 @@ def main() -> None:
     det = pd.concat(det_frames).groupby("gene")["n_cells"].sum()
     keep_genes = sorted(det[det >= MIN_CELLS_PER_GENE].index)
     log.info("Gene whitelist: %d / %d", len(keep_genes), det.shape[0])
-    pd.Series(keep_genes).to_csv(OUT / "b2_gene_whitelist.csv", index=False)
+    pd.Series(keep_genes).to_csv(OUT / "b2_gene_whitelist.csv", index=False, lineterminator="\n")
     del det, det_frames
     gc.collect()
 
@@ -140,9 +140,9 @@ def main() -> None:
     gc.collect()
     log.info("Cells after QC: %d | genes: %d", adata.n_obs, adata.n_vars)
     adata.obs[["n_genes_by_counts", "total_counts", "pct_counts_mt", "condition"]] \
-        .to_csv(OUT / "b2_qc_per_cell.csv")
+        .to_csv(OUT / "b2_qc_per_cell.csv", lineterminator="\n")
     adata.obs.groupby(["condition", "gsm"])[
-        ["n_genes_by_counts", "pct_counts_mt"]].median().to_csv(OUT / "b2_qc_per_sample.csv")
+        ["n_genes_by_counts", "pct_counts_mt"]].median().to_csv(OUT / "b2_qc_per_sample.csv", lineterminator="\n")
 
     # ---------- 归一化 + Harmony 整合 ----------
     sc.pp.normalize_total(adata, target_sum=1e4)

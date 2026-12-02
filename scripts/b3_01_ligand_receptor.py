@@ -87,7 +87,7 @@ def main() -> None:
                 "fib_receptor_mean_log1p": round(float(np.nanmean(rv_f)), 3),
             })
     lr = pd.DataFrame(rows)
-    lr.to_csv(OUT / "D3_ligand_receptor_priority.csv", index=False)
+    lr.to_csv(OUT / "D3_ligand_receptor_priority.csv", index=False, lineterminator="\n")
     log.info("D3 table:\n%s", lr.to_string(index=False))
 
     # 受体在 Piezo1± 成纤维细胞中的表达（按亚簇）
@@ -99,7 +99,7 @@ def main() -> None:
            .join(pd.DataFrame(
                {r: mean_vec(fib, r) for r in recs_in}, index=fib.obs_names)))
     rec_sub = per.groupby(["fib_leiden", "piezo1_pos"])[recs_in].mean().round(3)
-    rec_sub.to_csv(OUT / "D3_receptor_by_subcluster_piezo1.csv")
+    rec_sub.to_csv(OUT / "D3_receptor_by_subcluster_piezo1.csv", lineterminator="\n")
     log.info("Receptor expression by subcluster x piezo1:\n%s", rec_sub.to_string())
 
     # 样本级配对：Piezo1+ vs Piezo1- 成纤维细胞受体表达（RAMP1 为 CGRP 受体核心）
@@ -109,7 +109,7 @@ def main() -> None:
     piv = paired.pivot(index="gsm", columns="piezo1_pos", values=recs_in)
     piv.columns = [f"{a}_{'pos' if b else 'neg'}" for a, b in piv.columns]
     piv = piv.dropna()
-    piv.to_csv(OUT / "D3_receptor_paired_per_sample.csv")
+    piv.to_csv(OUT / "D3_receptor_paired_per_sample.csv", lineterminator="\n")
     from scipy.stats import wilcoxon
     for r in recs_in:
         c = f"{r}_pos" if f"{r}_pos" in piv.columns else None

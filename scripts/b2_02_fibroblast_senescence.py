@@ -80,7 +80,7 @@ def main() -> None:
     # 非成纤维但低分化信号标记为未定
     adata.obs.loc[ldf.max(axis=1) < 0.5, "lineage"] = "Unclear"
     log.info("Lineage counts:\n%s", adata.obs["lineage"].value_counts().to_string())
-    adata.obs["lineage"].value_counts().to_csv(OUT / "b2_lineage_counts.csv")
+    adata.obs["lineage"].value_counts().to_csv(OUT / "b2_lineage_counts.csv", lineterminator="\n")
 
     # ---------- T2 成纤维细胞亚聚类 ----------
     fib = adata[adata.obs["lineage"] == "Fibroblast"].copy()
@@ -99,11 +99,11 @@ def main() -> None:
     # 亚簇标记基因（成纤维亚群 top genes）
     sc.tl.rank_genes_groups(fib, groupby="fib_leiden", method="wilcoxon")
     deg = pd.DataFrame(fib.uns["rank_genes_groups"]["names"]).head(20)
-    deg.to_csv(OUT / "b2_fibroblast_subcluster_top20.csv", index=False)
+    deg.to_csv(OUT / "b2_fibroblast_subcluster_top20.csv", index=False, lineterminator="\n")
 
     # 亚簇组成 x 条件
     comp = (fib.obs.groupby(["fib_leiden", "condition"]).size().unstack(fill_value=0))
-    comp.to_csv(OUT / "b2_fibroblast_subcluster_by_condition.csv")
+    comp.to_csv(OUT / "b2_fibroblast_subcluster_by_condition.csv", lineterminator="\n")
     log.info("Subcluster x condition:\n%s", comp.to_string())
 
     sc.pl.umap(fib, color=["fib_leiden", "condition", "s_cell_cycle_arrest",
@@ -117,12 +117,12 @@ def main() -> None:
     fib.obs["piezo1_pos"] = piezo_vec > 0   # log1p(0)=0，>0 即原计数>0
     cell_level = fib.obs.groupby(["gsm", "condition", "piezo1_pos"])[
         ["s_cell_cycle_arrest", "s_SASP", "s_YAP_targets"]].mean().reset_index()
-    cell_level.to_csv(OUT / "D2_senescence_by_piezo1_per_sample.csv", index=False)
+    cell_level.to_csv(OUT / "D2_senescence_by_piezo1_per_sample.csv", index=False, lineterminator="\n")
     piv = cell_level.pivot_table(index=["gsm", "condition"], columns="piezo1_pos",
                                  values=["s_cell_cycle_arrest", "s_SASP"])
     piv.columns = [f"{a}_{'pos' if b else 'neg'}" for a, b in piv.columns]
     piv = piv.dropna()
-    piv.to_csv(OUT / "D2_paired_senescence_scores.csv")
+    piv.to_csv(OUT / "D2_paired_senescence_scores.csv", lineterminator="\n")
     if {"s_cell_cycle_arrest_pos", "s_cell_cycle_arrest_neg"}.issubset(piv.columns):
         from scipy.stats import wilcoxon, mannwhitneyu
         w = wilcoxon(piv["s_cell_cycle_arrest_pos"], piv["s_cell_cycle_arrest_neg"])
@@ -135,7 +135,7 @@ def main() -> None:
 
     # (b) 样本水平：Piezo1+ 成纤维细胞比例，四组对比
     frac = (fib.obs.groupby(["gsm", "condition"])["piezo1_pos"].mean().reset_index())
-    frac.to_csv(OUT / "D2_piezo1_fraction_per_sample.csv", index=False)
+    frac.to_csv(OUT / "D2_piezo1_fraction_per_sample.csv", index=False, lineterminator="\n")
     from scipy.stats import kruskal
     groups = [g["piezo1_pos"].values for _, g in frac.groupby("condition")]
     log.info("Kruskal across 4 conditions: %s", kruskal(*groups))
@@ -150,7 +150,7 @@ def main() -> None:
     rec_df["gsm"] = fib.obs["gsm"].values
     rec_df["fib_leiden"] = fib.obs["fib_leiden"].values
     rec_df.groupby(["condition", "gsm"])[recs].mean().reset_index() \
-        .to_csv(OUT / "D3_receptor_expr_per_sample.csv", index=False)
+        .to_csv(OUT / "D3_receptor_expr_per_sample.csv", index=False, lineterminator="\n")
 
     fib.write_h5ad(OUT / "DFU_fibroblasts_annotated.h5ad", compression="gzip")
     log.info("DONE b2_02")
