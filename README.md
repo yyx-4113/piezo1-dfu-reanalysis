@@ -161,4 +161,6 @@ All random seeds are fixed (12345). Key derived outputs (already included in `ou
 
 ## License & citation
 
-Code and derived tables: MIT (see `LICENSE`). Data remain under their original GEO depositions. See `CITATION.cff`.
+Code and derived tables: MIT (see `LICENSE`, verbatim so that the licence is machine-detectable).
+Raw single-cell data are not redistributed here; they remain under their original GEO depositions
+(GSE168243, GSE165816, GSE231643). See `CITATION.cff` for the machine-readable citation.
