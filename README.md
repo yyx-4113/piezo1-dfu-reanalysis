@@ -2,7 +2,7 @@
 
 Reproducible pipeline for the single-cell reanalysis manuscript:
 
-> **Attenuated senescence-associated programmes in Piezo1-positive fibroblasts of non-healing diabetic foot ulcers: a single-cell reanalysis integrating human DRG neuropeptide mapping**
+> **Attenuated senescence-associated programmes in non-healing diabetic foot ulcer fibroblasts: a single-cell reanalysis with independent bulk validation**
 >
 > Yongxin Yang (single author)
 
