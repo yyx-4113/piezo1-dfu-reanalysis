@@ -4,7 +4,8 @@ message: >-
   the manuscript and the source GEO datasets.
 title: >-
   Senescence-associated programmes are attenuated in non-healing diabetic foot
-  ulcer fibroblasts: a single-cohort reanalysis with external validation
+  ulcer fibroblasts: a single-cohort reanalysis with external replication
+  attempts
 authors:
   - family-names: Yang
     given-names: Yongxin
@@ -12,7 +13,7 @@ authors:
     affiliation: >-
       The Second Affiliated Hospital of Fujian University of Traditional
       Chinese Medicine, Fuzhou, Fujian 350003, China
-version: v0.8.5
+version: v0.8.8
 date-released: 2026-12-03
 license: MIT
 doi: 10.5281/zenodo.24758671
@@ -23,6 +24,9 @@ identifiers:
   - type: doi
     value: 10.5281/zenodo.24758672
     description: Version DOI of the v0.8.4 snapshot
+  - type: doi
+    value: 10.5281/zenodo.24758872
+    description: Version DOI of the v0.8.5 snapshot
 repository-code: https://github.com/yyx-4113/piezo1-dfu-reanalysis
 keywords:
   - Piezo1

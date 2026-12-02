@@ -1,12 +1,12 @@
 # Author Verification Statement
 
-**Manuscript**: Senescence-associated programmes are attenuated in non-healing diabetic foot ulcer fibroblasts: a single-cohort reanalysis with external validation (v0.8.5, 2026-12-03; Zenodo concept DOI 10.5281/zenodo.24758671)
+**Manuscript**: Senescence-associated programmes are attenuated in non-healing diabetic foot ulcer fibroblasts: a single-cohort reanalysis with external replication attempts (v0.8.8, 2026-12-03; Zenodo concept DOI 10.5281/zenodo.24758671)
 
 **Author**: Yongxin Yang (ORCID 0009-0004-9698-6552), The Second Affiliated Hospital of Fujian University of Traditional Chinese Medicine, Fuzhou, Fujian 350003, China. 960856791@qq.com
 
 I performed all analyses in this reanalysis personally, using only publicly deposited data (GSE168243, GSE165816, GSE134431, GSE143735, GSE269483, GSE231643), and I verified the following:
 
-1. Every numerical claim in manuscript v0.7.0 was recomputed from the repository outputs and can be traced to a specific file listed in `MANIFEST.md` (audit trail: per-sample QC tables, per-sample combined sensitivity table `D2s_per_sample_combined.csv`, sensitivity summary `D2s_sensitivity_summary.csv`, bulk-cohort tables `c1_stats_by_gene.csv`, `c1_paired_deltas.csv`, `c1_direction_concordance.csv`, the external replication outputs `c3_primary_and_secondary.csv` and `c3_sensitivity.csv`, and the full-cohort comparison `Table_S6_fullrun_sensitivity.csv`).
+1. Every numerical claim in manuscript v0.8.8 was recomputed from the repository outputs and can be traced to a specific file listed in `MANIFEST.md` (audit trail: per-sample QC tables, per-sample combined sensitivity table `D2s_per_sample_combined.csv`, sensitivity summary `D2s_sensitivity_summary.csv`, bulk-cohort tables `c1_stats_by_gene.csv`, `c1_paired_deltas.csv`, `c1_direction_concordance.csv`, the external replication outputs `c3_primary_and_secondary.csv` and `c3_sensitivity.csv`, and the full-cohort comparison `Table_S6_fullrun_sensitivity.csv`).
 
 2. A previous draft (v0.1) contained one misattributed statistic (a p value from a senescence-score comparison incorrectly attached to a Piezo1-fraction comparison) and an incorrect sample-group count (12/8/8/5 instead of the GEO series-matrix values 11/8/9/5). Both were identified during an internal consistency audit on 2026-12-02 and corrected in v0.2. The corrected values were re-derived independently from the deposited per-sample tables.
 

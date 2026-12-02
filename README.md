@@ -2,12 +2,12 @@
 
 Reproducible pipeline for the single-cell reanalysis manuscript:
 
-> **Senescence-associated programmes are attenuated in non-healing diabetic foot ulcer fibroblasts: a single-cohort reanalysis with external validation**
+> **Senescence-associated programmes are attenuated in non-healing diabetic foot ulcer fibroblasts: a single-cohort reanalysis with external replication attempts**
 >
 > Yongxin Yang (single author)
 >
 > **DOI (all versions)**: [10.5281/zenodo.24758671](https://doi.org/10.5281/zenodo.24758671) — concept DOI, stable across archived versions.
-> This snapshot is archived as [10.5281/zenodo.24758672](https://doi.org/10.5281/zenodo.24758672).
+> This snapshot is archived as [10.5281/zenodo.24758872](https://doi.org/10.5281/zenodo.24758872).
 
 ## Overview
 
@@ -17,9 +17,9 @@ This repository contains all analysis code, derived result tables, and publicati
 |---|---|---|
 | [GSE168243](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE168243) | Human DRG snRNA-seq (Nguyen et al., *eLife* 2021; 5 donors, 6 preparations) | Neural side: PIEZO1/PIEZO2 quantification, neuropeptide co-expression |
 | [GSE165816](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE165816) | Diabetic foot skin scRNA-seq (Theocharidis et al., *Nat Commun* 2022; 33 foot-skin samples: 11 non-diabetic, 8 diabetic without ulcer, 9 healing DFU, 5 non-healing DFU) | Target side: fibroblast states, senescence scoring, healing-outcome comparisons |
-| [GSE134431](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE134431) | DFU biopsy bulk RNA-seq (Sawaya et al., *Nat Commun* 2020; 7 healer / 6 non-healer + 8 diabetic foot skin) | Independent bulk validation of PIEZO1/VGF/NTRK2 vs healing outcome |
+| [GSE134431](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE134431) | DFU biopsy bulk RNA-seq (Sawaya et al., *Nat Commun* 2020; 7 healer / 6 non-healer + 8 diabetic foot skin) | Independent bulk replication of PIEZO1/VGF/NTRK2 vs healing outcome |
 | [GSE143735](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE143735) | Forearm whole-skin bulk RNA-seq (Theocharidis et al., *Diabetes* 2020; 5 healer / 4 non-healer + 4 diabetic no ulcer) | Independent bulk validation (systemic skin surrogate, not wound tissue) |
-| [GSE269483](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE269483) | DFU wound-bed bulk RNA-seq, paired sampling (Wang et al., *Front Endocrinol* 2024; 5 patients × 0% and 50% closure = 10 samples) | Independent bulk validation with a within-patient longitudinal design |
+| [GSE269483](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE269483) | DFU wound-bed bulk RNA-seq, paired sampling (Wang et al., *Front Endocrinol* 2024; 5 patients × 0% and 50% closure = 10 samples) | Independent bulk replication with a within-patient longitudinal design |
 | [GSE231643](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE231643) | Debrided DFU scRNA-seq (Choi et al., *J Invest Dermatol* 2025; 8 samples: 5 healing, 3 non-healing, predominantly non-Hispanic Black patients) | Prespecified external replication attempt of the arrest-score difference (did not support it) |
 
 Raw data are **not** redistributed here (GEO download required; see below). Raw FASTQ-level reprocessing was not possible for GSE165816 (processed-only release); GEO-deposited count matrices were used for both single-cell datasets.

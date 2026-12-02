@@ -1,5 +1,5 @@
 {
-  "title": "Senescence-associated programmes are attenuated in non-healing diabetic foot ulcer fibroblasts: a single-cohort reanalysis with external validation",
+  "title": "Senescence-associated programmes are attenuated in non-healing diabetic foot ulcer fibroblasts: a single-cohort reanalysis with external replication attempts",
   "description": "<p>Reproducibility package for a reanalysis of public human single-cell and single-nucleus transcriptomic data on diabetic foot ulcer (DFU) fibroblasts. The package contains all analysis code, quality-control and derived tables, the full sensitivity-analysis output, the uncapped full-cohort re-run, and the external single-cell replication attempt, together with SHA256 checksums for every tracked file and the manuscript source.</p><p><strong>What the study reports.</strong> PIEZO1 is expressed in a minority of human DFU dermal fibroblasts and in peptidergic nociceptors of human dorsal root ganglia. In the discovery cohort (GSE165816) the cell-cycle-arrest programme is lower in non-healing than in healing DFU fibroblasts within the non-proliferating compartment (n = 14 samples, exact Mann-Whitney p = 0.0040, q = 0.028). This is a single-cohort observation.</p><p><strong>What the study does not report.</strong> Three independent bulk cohorts (GSE134431, GSE143735, GSE269483) provide no support for the candidate neuropeptide axis at the transcript level (9 tests, none p &lt; 0.05), and a prespecified external single-cell replication attempt in GSE231643 did not support the arrest difference (5 healing versus 3 non-healing samples; p = 1.00; rank-biserial +0.07 versus +0.91 in the discovery cohort). The manuscript states this explicitly and does not describe the finding as replicated.</p><p>Source data: GSE168243, GSE165816, GSE134431, GSE143735, GSE269483, GSE231643 (NCBI GEO, public).</p><p>All results are computational predictions from public data and require wet-laboratory validation.</p>",
   "creators": [
     {
@@ -11,7 +11,7 @@
   "upload_type": "software",
   "access_right": "open",
   "license": "MIT",
-  "version": "0.8.5",
+  "version": "0.8.8",
   "language": "eng",
   "keywords": [
     "Piezo1",
@@ -28,5 +28,5 @@
     "GSE231643",
     "GSE168243"
   ],
-  "notes": "Version 0.8.5 corresponds to git tag v0.8.5. Every tracked file is listed in SHA256SUMS.txt; verify with 'sha256sum -c SHA256SUMS.txt'."
+  "notes": "Version 0.8.8 corresponds to git tag v0.8.8. Every tracked file is listed in SHA256SUMS.txt; verify with 'sha256sum -c SHA256SUMS.txt'."
 }
