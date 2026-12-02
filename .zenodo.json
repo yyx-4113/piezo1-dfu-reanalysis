@@ -11,7 +11,7 @@
   "upload_type": "software",
   "access_right": "open",
   "license": "MIT",
-  "version": "0.8.4",
+  "version": "0.8.5",
   "language": "eng",
   "keywords": [
     "Piezo1",
@@ -28,5 +28,5 @@
     "GSE231643",
     "GSE168243"
   ],
-  "notes": "Version 0.8.4 corresponds to git tag v0.8.4. Every tracked file is listed in SHA256SUMS.txt; verify with 'sha256sum -c SHA256SUMS.txt'."
+  "notes": "Version 0.8.5 corresponds to git tag v0.8.5. Every tracked file is listed in SHA256SUMS.txt; verify with 'sha256sum -c SHA256SUMS.txt'."
 }

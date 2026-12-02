@@ -1,4 +1,4 @@
-# MANIFEST — piezo1-dfu-reanalysis v0.8.4
+# MANIFEST — piezo1-dfu-reanalysis v0.8.5
 
 Every tracked file with its role. Checksums in `SHA256SUMS.txt`.
 Regenerate with: `git ls-files | grep -v '^SHA256SUMS.txt$' | xargs -d '\n' sha256sum > SHA256SUMS.txt` (from repo root, bash).
@@ -109,7 +109,8 @@ All text outputs are LF-terminated by construction.
 
 ## manuscript/
 
-`piezo1-dfu-reanalysis-manuscript_v0.8.4.md` — current manuscript source (PLOS ONE revision: unstructured abstract, v0.8.4 corrects the S7 sample scope, the 4-vs-3 minimum p, and four round-1 items that had not been applied; see audit notes 28–31 in the file header).
+`piezo1-dfu-reanalysis-manuscript_v0.8.5.md` — current manuscript source. v0.8.4 corrected the S7 sample scope, the 4-vs-3 minimum p, and four round-1 items that had not been applied (audit notes 28–31); v0.8.5 replaces the previously unbacked 'reserved DOI' with the real Zenodo concept DOI 10.5281/zenodo.24758671 (audit note 32).
+`piezo1-dfu-reanalysis-manuscript_v0.8.5.docx` — submission build of the above (103 blocks, 7,615 words, text-identity gate passed).
 `piezo1-dfu-reanalysis-manuscript_v0.5.md` — previous submission draft (bulk layer only), retained for audit.
 `piezo1-dfu-reanalysis-manuscript_v0.2.md` — earliest draft, retained for audit.
 

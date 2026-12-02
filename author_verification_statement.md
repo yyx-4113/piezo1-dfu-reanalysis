@@ -1,6 +1,6 @@
 # Author Verification Statement
 
-**Manuscript**: Attenuated senescence-associated programmes in non-healing diabetic foot ulcer fibroblasts: a single-cell reanalysis with independent bulk validation (v0.7.0, 2026-12-03)
+**Manuscript**: Senescence-associated programmes are attenuated in non-healing diabetic foot ulcer fibroblasts: a single-cohort reanalysis with external validation (v0.8.5, 2026-12-03; Zenodo concept DOI 10.5281/zenodo.24758671)
 
 **Author**: Yongxin Yang (ORCID 0009-0004-9698-6552), The Second Affiliated Hospital of Fujian University of Traditional Chinese Medicine, Fuzhou, Fujian 350003, China. 960856791@qq.com
 

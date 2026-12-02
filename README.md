@@ -2,9 +2,12 @@
 
 Reproducible pipeline for the single-cell reanalysis manuscript:
 
-> **Attenuated senescence-associated programmes in non-healing diabetic foot ulcer fibroblasts: a single-cell reanalysis with independent bulk validation**
+> **Senescence-associated programmes are attenuated in non-healing diabetic foot ulcer fibroblasts: a single-cohort reanalysis with external validation**
 >
 > Yongxin Yang (single author)
+>
+> **DOI (all versions)**: [10.5281/zenodo.24758671](https://doi.org/10.5281/zenodo.24758671) — concept DOI, stable across archived versions.
+> This snapshot is archived as [10.5281/zenodo.24758672](https://doi.org/10.5281/zenodo.24758672).
 
 ## Overview
 
@@ -48,7 +51,7 @@ Raw data are **not** redistributed here (GEO download required; see below). Raw 
 │   ├── config.py, run_all.sh      # entry point (MAX_PER_SAMPLE = None, pinned versions)
 │   ├── scripts/                   # pipeline as executed on the 128-core instance
 │   └── output_full/               # full-run tables and figures + Table_S6_fullrun_sensitivity.csv
-├── manuscript/                    # manuscript source (Markdown, v0.8.4; earlier drafts retained)
+├── manuscript/                    # manuscript source (Markdown, v0.8.5; earlier drafts retained)
 ├── data/                          # (created by you) GEO downloads
 ├── MANIFEST.md                    # file inventory with roles
 ├── SHA256SUMS.txt                 # checksums of every tracked file
