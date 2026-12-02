@@ -1,8 +1,10 @@
 # Manuscript v0.2 (submission-ready working draft — internal)
 # 单作者：Yongxin Yang (no MD/PhD suffix); 960856791@qq.com; ORCID 0009-0004-9698-6552
 # 体裁：单细胞公共数据再分析（reanalysis）
-# 目标期刊候选：PeerJ / BMC Medical Genomics / Frontiers in Cell Dev Biol（投稿前在线核验 IF/分区/字数/APC）
-# 数据可用性（纪律）：投稿前必须建立实名复现仓库并填入真实 URL —— 计划仓库 yyx-4113/piezo1-dfu-reanalysis（未建）
+# 投稿目标（2026-12-02 在线核实）：首选 PeerJ（IF 2.9 官方 / APC $2155 / soundness-based review / 入口 peerj.com/new），
+#   备选 BMC Medical Genomics（IF 2.6 官方 / APC ~$3,290 待官方复核 / 纯生信无验证拒稿风险较高）
+# PeerJ 格式待办：Methods 调到 Results 前；摘要改四段粗体小标题（Background./Methods./Results./Conclusions.）；图按 A/B/C 字母标签
+# 复现包：yyx-4113/piezo1-dfu-reanalysis（本地已建、已打 tag；推 GitHub 按 GITHUB_DEPOSIT_SOP.md）
 #
 # ⚠️ v0.2 关键修正（相对 v0.1，均有审计依据）：
 # (1) v0.1 头条统计量"healer vs non-healer Piezo1+ fraction p=0.004"系误归属。
@@ -121,7 +123,7 @@ All scripts (Python; versions pinned), intermediate objects, and figure code are
 # 6. Data availability
 - GSE168243: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE168243 (Nguyen et al., eLife 2021)
 - GSE165816: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE165816 (Theocharidis et al., Nat Commun 2022)
-- Analysis code, QC tables, intermediate AnnData objects, derived tables, and the full sensitivity-analysis output (D2s_sensitivity_summary.csv) will be deposited in a public GitHub repository with version tag and MANIFEST checksums (URL to be assigned before submission; planned yyx-4113/piezo1-dfu-reanalysis).
+- Analysis code, QC tables, intermediate derived tables, figure code, and the full sensitivity-analysis output (D2s_sensitivity_summary.csv): https://github.com/yyx-4113/piezo1-dfu-reanalysis (tag v0.2.1; SHA256SUMS.txt provided; will be made public upon acceptance).
 
 # 7. References（投稿前逐条回原文核实；未核实条目标注）
 1. Wang S, Li Y, Han Y, et al. The Piezo1-Ca2+-PI3K/Akt signaling axis as a context-dependent mechanotransduction node during skin wound healing. iScience. 2026.（二手综述页转引，**须回原文**）
