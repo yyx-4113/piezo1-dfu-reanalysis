@@ -1,0 +1,9 @@
+gsm,verdict,basis,n_features,ensg,ensmusg,mt_human_prefix,mt_mouse_prefix,frac_upper_symbols,CDKN1A_human,Cdkn1a_mouse,ACTB_human,Actb_mouse,PIEZO1_human,Piezo1_mouse,GAPDH_human,Gapdh_mouse,triplet_consistent
+GSM7295144,human,Ensembl ENSG=36601 vs ENSMUSG=0,36601,36601,0,13,0,0.9898,True,False,True,False,True,False,True,False,True
+GSM7295145,human,Ensembl ENSG=36601 vs ENSMUSG=0,36601,36601,0,13,0,0.9898,True,False,True,False,True,False,True,False,True
+GSM7295146,human,Ensembl ENSG=36601 vs ENSMUSG=0,36601,36601,0,13,0,0.9898,True,False,True,False,True,False,True,False,True
+GSM7295147,human,Ensembl ENSG=36601 vs ENSMUSG=0,36601,36601,0,13,0,0.9898,True,False,True,False,True,False,True,False,True
+GSM7295148,human,Ensembl ENSG=36601 vs ENSMUSG=0,36601,36601,0,13,0,0.9898,True,False,True,False,True,False,True,False,True
+GSM7295149,human,Ensembl ENSG=36601 vs ENSMUSG=0,36601,36601,0,13,0,0.9898,True,False,True,False,True,False,True,False,True
+GSM8278602,human,Ensembl ENSG=36601 vs ENSMUSG=0,36601,36601,0,13,0,0.9898,True,False,True,False,True,False,True,False,True
+GSM8278603,human,Ensembl ENSG=36601 vs ENSMUSG=0,36601,36601,0,13,0,0.9898,True,False,True,False,True,False,True,False,True

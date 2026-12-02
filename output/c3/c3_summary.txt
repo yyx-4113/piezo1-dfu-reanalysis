@@ -1,0 +1,64 @@
+====================================================================================
+C3 — external replication of the arrest-score finding in GSE231643
+cohort: Choi et al. J Invest Dermatol 2025 (Emory); debrided DFU, 8 samples
+design: 5 healer vs 3 nonhealer; all QC-passing cells (no 1,200 cap)
+====================================================================================
+
+PRIMARY ENDPOINT (prespecified, single, no multiplicity control)
+  value      : per-sample mean of s_cell_cycle_arrest over MKI67- fibroblasts
+  test       : two-sided exact Mann-Whitney (5 vs 3)
+  means      : healer -0.0390 (n=5)  vs  nonhealer -0.0416 (n=3)
+  medians    : healer -0.0665  vs  nonhealer -0.0118
+  U          : healer 8 / nonhealer 7 (max possible 15)
+  p (exact)  : 1.0000   [min achievable with this design = 0.0357]
+  rank-biserial: +0.067  (95% bootstrap CI -1.000 to +1.000)
+  convention : rb = 2*U_healer/(n_h*n_nh) - 1; positive = higher in healers
+  discovery cohort, same test: rb = +0.911 (U_nonhealer = 2 of 45)
+
+PER-SAMPLE VALUES (mean arrest score)
+  GSM7295144  healer     n= 576  mean=-0.0943  median=-0.1250  SASP=+0.2779  PIEZO1+=46.9%
+  GSM7295145  healer     n=1811  mean=+0.0468  median=+0.0419  SASP=+0.4985  PIEZO1+=36.0%
+  GSM7295146  healer     n=1184  mean=-0.0058  median=-0.0202  SASP=+0.6930  PIEZO1+=37.9%
+  GSM7295147  healer     n=2620  mean=-0.0665  median=-0.1027  SASP=+0.5546  PIEZO1+=33.6%
+  GSM7295148  nonhealer  n= 628  mean=+0.0278  median=-0.0001  SASP=+0.3161  PIEZO1+=30.4%
+  GSM7295149  nonhealer  n= 318  mean=-0.0118  median=-0.0501  SASP=+0.4162  PIEZO1+=50.6%
+  GSM8278602  healer     n= 521  mean=-0.0751  median=-0.1091  SASP=+0.5572  PIEZO1+=58.5%
+  GSM8278603  nonhealer  n= 627  mean=-0.1407  median=-0.1746  SASP=+0.1103  PIEZO1+=23.0%
+
+SECONDARY / DESCRIPTIVE (no multiplicity control — do not claim significance)
+  SASP score (secondary, uncorrected)              p=0.1429  rb=+0.733  (0.5162 vs 0.2809)
+  PIEZO1+ fraction, % (descriptive)                p=0.3929  rb=+0.467  (42.5857 vs 34.6698)
+  PIEZO1 mean log1p level (descriptive)            p=0.3929  rb=+0.467  (0.3161 vs 0.2509)
+  MKI67+ fraction, % (descriptive)                 p=0.5714  rb=-0.333  (4.6470 vs 5.9759)
+
+SENSITIVITY (post hoc)
+  S-a: median instead of mean aggregation                  p=1.0000  rb=+0.067
+  S-b: 1,200-cell cap copied from discovery cohort         p=1.0000  rb=+0.067
+  S-c: excluding H5 (White-Hispanic)                       p=0.8571  rb=+0.167  [CANNOT reach p<0.05: 4 vs 3]
+
+VERDICT: UNCERTAIN
+  -> effect-size caveat: the point estimate is essentially null (rb = +0.067
+     vs +0.911 in the discovery cohort). Direction agrees only in SIGN;
+     magnitude does not. At 5 vs 3 only complete separation can reach p<0.05,
+     so this cohort is formally uninformative about the association.
+     Permitted wording: 'an independent 8-sample cohort did not support the
+     association (rank-biserial +0.07; exact p = 1.00); with three non-healers
+     the design could only have detected complete separation.'
+     Forbidden: 'replicated', 'consistent with', 'a trend towards'.
+     Note: median aggregation flips the sign (healer -0.0665 vs non-healer -0.0118),
+     i.e. the two groups are interchangeable by rank; this is not a weak signal,
+     it is an absent one.
+
+Caveats that must appear in the manuscript if this result is reported:
+  * 3 non-healer samples; complete separation is the only route to p<0.05
+  * debrided wound tissue with viable-cell dissociation, not skin biopsy
+  * MKI67+ fraction 2.3-10.2%, higher than the discovery cohort; primary endpoint
+    already excludes proliferating cells, so this does not contaminate it
+  * study authors' GEO metadata states Assembly: mm10, contradicted by the matrix
+    itself (ENSG only, 36,601 features, MT- prefix); the typo is theirs, and we
+    verified species before analysis
+
+Method note on S-b: the cap sensitivity re-uses lineage labels computed on all
+QC-passing cells and then subsamples; b2_01 subsamples before annotation. The only
+difference is the cell composition of score_genes' control bins, which cannot create
+separation that does not exist (S-b reproduces the primary result exactly).

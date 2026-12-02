@@ -1,0 +1,10 @@
+2026-12-03 01:09:16,458 INFO assembling (QC identical to gate; assertion armed)
+2026-12-03 01:09:16,460 INFO extracted dir already populated: D:\2026.11\机械应力下神经成纤维细胞，伤口难愈合\bioinfo\data\GSE231643\extracted
+2026-12-03 01:09:16,473 INFO recognised 8 sample triplets
+2026-12-03 01:09:40,881 INFO QC cell counts match gate output (8 samples, total 23979)
+2026-12-03 01:09:53,086 INFO fibroblast counts match gate output (total 8678)
+2026-12-03 01:09:54,686 INFO fibroblasts: 8678 | MKI67-: 8285
+2026-12-03 01:10:03,484 INFO sensitivity: rebuilding at the 1,200-cell cap (full-cell sampling)
+2026-12-03 01:10:04,412 INFO cap sensitivity: 9480 cells -> 3620 fibroblasts
+2026-12-03 01:10:09,279 INFO figure written: FigS1_external_replication.png/pdf
+2026-12-03 01:10:09,279 INFO verdict=UNCERTAIN p=1.0000 rb=+0.067

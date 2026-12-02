@@ -1,0 +1,34 @@
+gsm,tissue,disease,condition
+GSM5050522,Foot skin,Non-DFU Diabetic,Diabetic_noUlcer
+GSM5050523,Foot skin,DFU-healer,DFU_healer
+GSM5050524,Foot skin,Non-DFU Diabetic,Diabetic_noUlcer
+GSM5050525,Foot skin,Non-DFU Diabetic,Diabetic_noUlcer
+GSM5050526,Foot skin,Non-DFU Diabetic,Diabetic_noUlcer
+GSM5050527,Foot skin,DFU-healer,DFU_healer
+GSM5050529,Foot skin,Non-DFU Diabetic,Diabetic_noUlcer
+GSM5050530,Foot skin,DFU-nonhealer,DFU_nonhealer
+GSM5050531,Foot skin,DFU-healer,DFU_healer
+GSM5050532,Foot skin,DFU-healer,DFU_healer
+GSM5050533,Foot skin,DFU-nonhealer,DFU_nonhealer
+GSM5050534,Foot skin,Non-diabetic,Healthy
+GSM5050538,Foot skin,Non-diabetic,Healthy
+GSM5050539,Foot skin,DFU-healer,DFU_healer
+GSM5050540,Foot skin,Non-diabetic,Healthy
+GSM5050547,Foot skin,DFU-healer,DFU_healer
+GSM5050548,Foot skin,Non-diabetic,Healthy
+GSM5050552,Foot skin,Non-diabetic,Healthy
+GSM5050555,Foot skin,Non-diabetic,Healthy
+GSM5050556,Foot skin,Non-diabetic,Healthy
+GSM5050557,Foot skin,DFU-nonhealer,DFU_nonhealer
+GSM5050558,Foot skin,DFU-nonhealer,DFU_nonhealer
+GSM5050562,Foot skin,Non-DFU Diabetic,Diabetic_noUlcer
+GSM5050563,Foot skin,DFU-nonhealer,DFU_nonhealer
+GSM5050564,Foot skin,Non-diabetic,Healthy
+GSM5050565,Foot skin,Non-DFU Diabetic,Diabetic_noUlcer
+GSM5050566,Foot skin,DFU-healer,DFU_healer
+GSM5050567,Foot skin,Non-diabetic,Healthy
+GSM5050568,Foot skin,Non-diabetic,Healthy
+GSM5050569,Foot skin,DFU-healer,DFU_healer
+GSM5050570,Foot skin,Non-DFU Diabetic,Diabetic_noUlcer
+GSM5050573,Foot skin,DFU-healer,DFU_healer
+GSM5050574,Foot skin,Non-diabetic,Healthy

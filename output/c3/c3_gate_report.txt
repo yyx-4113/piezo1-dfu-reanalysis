@@ -1,0 +1,44 @@
+====================================================================================
+GSE231643 feasibility gate (G0) — NO outcome comparison performed
+====================================================================================
+species overall           : HUMAN
+  GSM7295144: human      basis=Ensembl ENSG=36601 vs ENSMUSG=0
+      ENSG=36601 ENSMUSG=0 MT-=13 mt-=0 CDKN1A=True Cdkn1a=False frac_upper=0.9898 triplet_consistent=True
+  GSM7295145: human      basis=Ensembl ENSG=36601 vs ENSMUSG=0
+      ENSG=36601 ENSMUSG=0 MT-=13 mt-=0 CDKN1A=True Cdkn1a=False frac_upper=0.9898 triplet_consistent=True
+  GSM7295146: human      basis=Ensembl ENSG=36601 vs ENSMUSG=0
+      ENSG=36601 ENSMUSG=0 MT-=13 mt-=0 CDKN1A=True Cdkn1a=False frac_upper=0.9898 triplet_consistent=True
+  GSM7295147: human      basis=Ensembl ENSG=36601 vs ENSMUSG=0
+      ENSG=36601 ENSMUSG=0 MT-=13 mt-=0 CDKN1A=True Cdkn1a=False frac_upper=0.9898 triplet_consistent=True
+  GSM7295148: human      basis=Ensembl ENSG=36601 vs ENSMUSG=0
+      ENSG=36601 ENSMUSG=0 MT-=13 mt-=0 CDKN1A=True Cdkn1a=False frac_upper=0.9898 triplet_consistent=True
+  GSM7295149: human      basis=Ensembl ENSG=36601 vs ENSMUSG=0
+      ENSG=36601 ENSMUSG=0 MT-=13 mt-=0 CDKN1A=True Cdkn1a=False frac_upper=0.9898 triplet_consistent=True
+  GSM8278602: human      basis=Ensembl ENSG=36601 vs ENSMUSG=0
+      ENSG=36601 ENSMUSG=0 MT-=13 mt-=0 CDKN1A=True Cdkn1a=False frac_upper=0.9898 triplet_consistent=True
+  GSM8278603: human      basis=Ensembl ENSG=36601 vs ENSMUSG=0
+      ENSG=36601 ENSMUSG=0 MT-=13 mt-=0 CDKN1A=True Cdkn1a=False frac_upper=0.9898 triplet_consistent=True
+
+samples recognised        : 8
+cells after QC (total)    : 23979
+fibroblasts (total)       : 8678
+
+per-sample gate  (at_1200cap = MKI67- fibroblasts if the discovery cohort's
+                  1,200-cell cap were copied; shown for transparency only)
+  GSM         arm            fib  MKI67-    cap  MKI67+%  panel  cells panel 
+  GSM7295144  healer         609     576    149    0.054      6  PASS  PASS  
+  GSM7295145  healer        1912    1811    443    0.053      6  PASS  PASS  
+  GSM7295146  healer        1242    1184    707    0.047      6  PASS  PASS  
+  GSM7295147  healer        2709    2620    545    0.033      6  PASS  PASS  
+  GSM7295148  nonhealer      664     628    628    0.054      6  PASS  PASS  
+  GSM7295149  nonhealer      354     318    171    0.102      6  PASS  PASS  
+  GSM8278602  healer         546     521    521    0.046      6  PASS  PASS  
+  GSM8278603  nonhealer      642     627    282    0.023      6  PASS  PASS  
+
+thresholds: MKI67- fibroblasts >= 50; panel genes detected >= 4/6
+samples passing cell gate : 8/8  (healer 5, nonhealer 3)
+samples passing panel gate: 8/8
+effective design          : 5 vs 3   min achievable two-sided exact p = 0.0357
+
+GATE VERDICT: PASS
+  -> feasible: proceed to C3 outcome comparison with the prespecified endpoint

@@ -1,0 +1,15 @@
+Table,Test,Endpoint,Comparison,Statistic_downsampled,p_downsampled,q_BH_downsampled,Statistic_full,p_full,q_BH_full,Significant_q<0.05_downsampled,Significant_q<0.05_full,Same_direction
+S6,S1,"PIEZO1+ fraction, non-proliferating fibroblasts",Non-healing vs healing DFU,13.0,0.2398,0.3357,13.0,0.2398,0.3357,no,no,yes
+S6,S1b,"PIEZO1+ fraction, all fibroblasts",Non-healing vs healing DFU,13.0,0.2398,0.3357,12.0,0.1898,0.3322,no,no,yes
+S6,S2a,"Cell-cycle-arrest score, PIEZO1+ minus PIEZO1- (paired)",Within-sample paired difference,182.0,0.0798,0.1634,163.0,0.0353,0.1237,no,no,yes
+S6,S2b,"SASP score, PIEZO1+ minus PIEZO1- (paired)",Within-sample paired difference,170.0,0.0484,0.1356,110.0,0.0017,0.0186,no,yes,yes
+S6,S2c,"YAP-target score, PIEZO1+ minus PIEZO1- (paired)",Within-sample paired difference,254.0,0.6464,0.6962,278.0,0.9719,0.9719,no,no,yes
+S6,S3a,"Cell-cycle-arrest score, non-proliferating fibroblasts",Non-healing vs healing DFU,2.0,0.004,0.028,2.0,0.004,0.0186,yes,yes,yes
+S6,S3b,"SASP score, non-proliferating fibroblasts",Non-healing vs healing DFU,6.0,0.029,0.1352,8.0,0.0599,0.146,no,no,yes
+S6,S4a,"CDKN2A+ fraction, non-proliferating fibroblasts",Non-healing vs healing DFU,14.0,0.2977,0.3789,13.0,0.2398,0.3357,no,no,yes
+S6,S4b,"CDKN1A+ fraction, non-proliferating fibroblasts",Non-healing vs healing DFU,15.0,0.3636,0.4242,17.0,0.5185,0.6049,no,no,yes
+S6,S4c,"GLB1+ fraction, non-proliferating fibroblasts",Non-healing vs healing DFU,13.0,0.2398,0.3357,16.0,0.4376,0.5569,no,no,yes
+S6,S5,SFRP1+ fraction among MKI67- fibroblasts,Non-healing vs healing DFU,26.0,0.6993,0.6993,27.0,0.6064,0.653,no,no,yes
+S6,S6,"MKI67+ fraction, all fibroblasts",Non-healing vs healing DFU,9.0,0.0817,0.1634,9.0,0.0829,0.1658,no,no,yes
+S6,S7,"Spearman rho, PIEZO1+ fraction vs arrest score",Signed-rank test against zero,170.0,0.0484,0.1356,176.0,0.0626,0.146,no,no,yes
+S6,S8,Cell-cycle-arrest score within PIEZO1+ fibroblasts,Non-healing vs healing DFU,2.0,0.004,0.028,2.0,0.004,0.0186,yes,yes,yes

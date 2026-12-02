@@ -1,11 +1,10 @@
 cff-version: 1.2.0
 message: >-
   If you use this reanalysis pipeline or its derived tables, please cite
-  the manuscript and the two source GEO datasets.
+  the manuscript and the source GEO datasets.
 title: >-
-  Attenuated senescence-associated programmes in Piezo1-positive
-  fibroblasts of non-healing diabetic foot ulcers: a single-cell
-  reanalysis integrating human DRG neuropeptide mapping
+  Attenuated senescence-associated programmes in non-healing diabetic foot
+  ulcer fibroblasts: a single-cell reanalysis with independent bulk validation
 authors:
   - family-names: Yang
     given-names: Yongxin
@@ -13,8 +12,8 @@ authors:
     affiliation: >-
       The Second Affiliated Hospital of Fujian University of Traditional
       Chinese Medicine, Fuzhou, Fujian 350003, China
-version: v0.2.0
-date-released: 2026-12-02
+version: v0.7.0
+date-released: 2026-12-03
 license: MIT
 repository-code: https://github.com/yyx-4113/piezo1-dfu-reanalysis
 keywords:
@@ -26,6 +25,7 @@ keywords:
   - neuropeptide
   - single-cell RNA sequencing
   - reanalysis
+  - external replication
 references:
   - type: dataset
     title: >-
@@ -42,10 +42,46 @@ references:
     doi: 10.7554/eLife.71752
   - type: dataset
     title: >-
-      Single cell transcriptomic landscape of diabetic foot ulcers
-      (GSE165816)
+      Single cell transcriptomic landscape of diabetic foot ulcers (GSE165816)
     authors:
       - family-names: Theocharidis
         given-names: G.
     year: 2022
-    doi: 10.1038/s41467-022-28184-w
+    doi: 10.1038/s41467-021-27801-8
+  - type: dataset
+    title: >-
+      Deregulated immune cell recruitment orchestrated by FOXM1 impairs human
+      diabetic wound healing (GSE134431)
+    authors:
+      - family-names: Sawaya
+        given-names: A. P.
+    year: 2020
+    doi: 10.1038/s41467-020-18276-0
+  - type: dataset
+    title: >-
+      Integrated skin transcriptomics and serum multiplex assays reveal novel
+      mechanisms of wound healing in diabetic foot ulcers (GSE143735)
+    authors:
+      - family-names: Theocharidis
+        given-names: G.
+    year: 2020
+    doi: 10.2337/db20-0188
+  - type: dataset
+    title: >-
+      Sequencing of messenger RNA in the healing process of diabetes foot ulcer
+      (GSE269483)
+    authors:
+      - family-names: Wang
+        given-names: G.
+    year: 2024
+    doi: 10.3389/fendo.2024.1468301
+  - type: dataset
+    title: >-
+      Single-cell analysis of debrided diabetic foot ulcers reveals
+      dysregulated wound healing environment in non-Hispanic Black patients
+      (GSE231643)
+    authors:
+      - family-names: Choi
+        given-names: D.
+    year: 2025
+    doi: 10.1016/j.jid.2024.07.017

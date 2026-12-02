@@ -1,0 +1,13 @@
+2026-12-03 00:54:52,944 INFO extracted dir already populated: D:\2026.11\机械应力下神经成纤维细胞，伤口难愈合\bioinfo\data\GSE231643\extracted
+2026-12-03 00:54:52,955 INFO recognised 8 sample triplets
+2026-12-03 00:54:56,091 INFO GSM7295144 (H1): raw=6996 qc=4186 used=4186 species=human
+2026-12-03 00:54:57,741 INFO GSM7295145 (H2): raw=5432 qc=4686 used=4686 species=human
+2026-12-03 00:54:58,813 INFO GSM7295146 (H3): raw=2663 qc=2011 used=2011 species=human
+2026-12-03 00:55:00,613 INFO GSM7295147 (H4): raw=6852 qc=5906 used=5906 species=human
+2026-12-03 00:55:01,163 INFO GSM7295148 (NH1): raw=1715 qc=1136 used=1136 species=human
+2026-12-03 00:55:02,042 INFO GSM7295149 (NH2): raw=2998 qc=2245 used=2245 species=human
+2026-12-03 00:55:03,043 INFO GSM8278602 (H5): raw=3675 qc=1144 used=1144 species=human
+2026-12-03 00:55:04,841 INFO GSM8278603 (NH4): raw=5324 qc=2665 used=2665 species=human
+2026-12-03 00:55:08,173 INFO concatenated: 23979 cells x 36591 genes
+2026-12-03 00:55:25,924 INFO fibroblasts: 8678 across 8 samples
+2026-12-03 00:55:27,395 INFO gate verdict: PASS
