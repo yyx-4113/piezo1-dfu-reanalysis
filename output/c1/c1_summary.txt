@@ -1,0 +1,33 @@
+C1 independent bulk validation — summary (hypothesis-generating)
+Generated 2026-12-02; seed 12345; statistical unit = patient sample.
+No cross-cohort p-value pooling (different tissue, platform and design).
+
+[GSE134431] DFU ulcer biopsy; healer vs nonhealer (cross-sectional); log2(RPKM+1)
+  PIEZO1: healer n=7 vs nonhealer n=6; mean log2 diff (healer - nonhealer)=-0.153; Mann-Whitney U p=0.2949; q(BH,3)=0.2949; rb=-0.381 (95% CI -1.000 to +0.238)
+  VGF: healer n=7 vs nonhealer n=6; mean log2 diff (healer - nonhealer)=-0.092; Mann-Whitney U p=0.1807; q(BH,3)=0.2949; rb=-0.476 (95% CI -1.000 to +0.143)
+  NTRK2: healer n=7 vs nonhealer n=6; mean log2 diff (healer - nonhealer)=-0.121; Mann-Whitney U p=0.2949; q(BH,3)=0.2949; rb=-0.381 (95% CI -0.952 to +0.286)
+
+[GSE143735] forearm whole skin (remote, intact); healer vs nonhealer (cross-sectional); log2(CPM+1)
+  PIEZO1: healer n=5 vs nonhealer n=4; mean log2 diff (healer - nonhealer)=+0.567; Mann-Whitney U p=0.1905; q(BH,3)=0.5714; rb=+0.600 (95% CI -0.200 to +1.000)
+  VGF: healer n=5 vs nonhealer n=4; mean log2 diff (healer - nonhealer)=+0.023; Mann-Whitney U p=1.0000; q(BH,3)=1.0000; rb=+0.000 (95% CI -0.500 to +0.500)
+  NTRK2: healer n=5 vs nonhealer n=4; mean log2 diff (healer - nonhealer)=+0.549; Mann-Whitney U p=0.5556; q(BH,3)=0.8333; rb=+0.300 (95% CI -0.500 to +1.000)
+
+[GSE269483] DFU wound bed; 50% healing vs 0% (same patient, longitudinal); log2(FPKM+1)
+  PIEZO1: n=5 pairs; median paired log2 diff (50% - 0%)=+1.352; Wilcoxon signed-rank (exact) p=0.1250; q(BH,3)=0.3750; rb=+0.867; 4/5 up
+  VGF: n=5 pairs; median paired log2 diff (50% - 0%)=-0.015; Wilcoxon signed-rank (exact) p=0.3125; q(BH,3)=0.4375; rb=-0.600; 2/5 up
+  NTRK2: n=5 pairs; median paired log2 diff (50% - 0%)=-0.013; Wilcoxon signed-rank (exact) p=0.4375; q(BH,3)=0.4375; rb=-0.467; 2/5 up
+
+Cross-cohort direction concordance (reference: AIM0 scRNA, higher at healing end):
+  PIEZO1: 2/3 higher, 1 lower, 0 null  [GSE134431:-; GSE143735:+; GSE269483:+]
+  VGF: 0/3 higher, 2 lower, 1 null  [GSE134431:-; GSE143735:0; GSE269483:-]
+  NTRK2: 1/3 higher, 2 lower, 0 null  [GSE134431:-; GSE143735:+; GSE269483:-]
+
+Caveats:
+  - GSE134431 is a cross-sectional ulcer-biopsy contrast (one time point per
+    patient); GSE269483 measures within-patient change from 0% to 50% closure.
+    The two designs answer different questions and need not agree.
+  - GSE143735 samples remote intact forearm skin, not the wound bed; any
+    discordance there reflects compartment, not assay failure.
+  - GSE269483 is a paired 5-patient trial subset (PLCL/Fg arm), not a
+    healer/nonhealer contrast; n=5 gives a two-sided exact-test floor of p=0.0625.
+  - No cohort survives BH-FDR at 0.05 for all three genes; treat as directional.

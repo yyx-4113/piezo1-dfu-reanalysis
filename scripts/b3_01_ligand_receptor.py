@@ -9,6 +9,7 @@
 # 运行：python b3_01_ligand_receptor.py
 # ============================================================
 
+import os
 import logging
 from pathlib import Path
 
@@ -18,7 +19,10 @@ import scanpy as sc
 
 np.random.seed(12345)
 
-PROJ = Path(r"D:/2026.11/机械应力下神经成纤维细胞，伤口难愈合/bioinfo")
+PROJ = Path(os.environ.get(
+    "PIEZO1_DFU_PROJ", r"D:/2026.11/机械应力下神经成纤维细胞，伤口难愈合/bioinfo"))
+if not PROJ.exists():  # 可移植回退：仓库根目录（scripts/ 的上一级）
+    PROJ = Path(__file__).resolve().parents[1]
 OUT = PROJ / "output" / "b3"
 OUT.mkdir(parents=True, exist_ok=True)
 B1 = PROJ / "output" / "b1"

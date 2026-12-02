@@ -1,0 +1,7 @@
+cohort,gene,beta_group_log2,p_group_adj,df_resid,resid_rms,model,n,covariates_available,note
+GSE134431,PIEZO1,-0.01816182925513113,0.9581771586201322,10,0.5678343959638833,group + fibroblast_marker_score,13,fibroblast_marker_score only (age/sex absent from public metadata),"exploratory; n<20 per group, not confirmatory"
+GSE134431,VGF,-0.08282766767666941,0.3122999804756802,10,0.13085652176009013,group + fibroblast_marker_score,13,fibroblast_marker_score only (age/sex absent from public metadata),"exploratory; n<20 per group, not confirmatory"
+GSE134431,NTRK2,-0.22317786944621387,0.1948278931553093,10,0.2700135922891722,group + fibroblast_marker_score,13,fibroblast_marker_score only (age/sex absent from public metadata),"exploratory; n<20 per group, not confirmatory"
+GSE143735,PIEZO1,0.3621037390690954,0.523881456351773,4,0.6320432217504807,group + age + sex + fibroblast_marker_score,9,"age,sex","exploratory; n<20 per group, not confirmatory"
+GSE143735,VGF,-0.02056682014533468,0.6830955141766757,4,0.056994745381055,group + age + sex + fibroblast_marker_score,9,"age,sex","exploratory; n<20 per group, not confirmatory"
+GSE143735,NTRK2,0.14817769255368465,0.6826658406549986,4,0.4100282157951117,group + age + sex + fibroblast_marker_score,9,"age,sex","exploratory; n<20 per group, not confirmatory"

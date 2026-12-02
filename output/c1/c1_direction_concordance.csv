@@ -1,0 +1,4 @@
+gene,cohorts_tested,cohorts_higher_at_healing_end,cohorts_lower_at_healing_end,cohorts_null,cohorts
+PIEZO1,3,2,1,0,GSE134431:-; GSE143735:+; GSE269483:+
+VGF,3,0,2,1,GSE134431:-; GSE143735:0; GSE269483:-
+NTRK2,3,1,2,0,GSE134431:-; GSE143735:+; GSE269483:-

@@ -9,6 +9,7 @@
 #     Windows 二进制而不可行，scanpy 为既定执行路径（2026-12-02 决策）。
 # ============================================================
 
+import os
 import gzip
 import logging
 import random
@@ -20,7 +21,10 @@ import pandas as pd
 random.seed(12345)
 np.random.seed(12345)
 
-PROJ = Path(r"D:/2026.11/机械应力下神经成纤维细胞，伤口难愈合/bioinfo")
+PROJ = Path(os.environ.get(
+    "PIEZO1_DFU_PROJ", r"D:/2026.11/机械应力下神经成纤维细胞，伤口难愈合/bioinfo"))
+if not PROJ.exists():  # 可移植回退：仓库根目录（scripts/ 的上一级）
+    PROJ = Path(__file__).resolve().parents[1]
 DATA = PROJ / "data" / "GSE168243"
 OUT = PROJ / "output" / "b1"
 OUT.mkdir(parents=True, exist_ok=True)

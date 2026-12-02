@@ -1,0 +1,209 @@
+# Manuscript v0.5 (PeerJ-formatted submission draft)
+# Single author: Yongxin Yang (no MD/PhD suffix); 960856791@qq.com; ORCID 0009-0004-9698-6552
+# Genre: single-cell public-data reanalysis + independent bulk validation
+# Target journal (verified online 2026-12-02): PeerJ (official IF 2.9 / APC USD 2155 / soundness-based review / submission: peerj.com/new)
+#   Backup: BMC Medical Genomics (official IF 2.6 / APC ~USD 3290, third-party figure pending official check)
+# v0.5 changes from v0.4: added independent bulk validation in three public DFU cohorts
+#   (GSE134431, GSE143735, GSE269483; new Section 2.7, 3.5, 4.5; Figure 5; Table S5; refs 13-15);
+#   abstract updated; Figure 4 legend corrected to the actual six panels (A-F); data availability extended.
+#   Single-cell results and all v0.4 statistics unchanged.
+# Reproducibility package: https://github.com/yyx-4113/piezo1-dfu-reanalysis (tag v0.5.0; SHA256SUMS.txt)
+#
+# Audit notes (inherited from v0.2/v0.4 — all corrections evidence-based):
+# (1) v0.1 headline statistic was a mis-attribution. Correct v0.2 value: two-sided Mann–Whitney
+#     p = 0.24 for healer vs non-healer Piezo1+ fraction (direction consistent, not significant).
+#     p = 0.004 actually came from the cell-cycle-arrest score WITHIN Piezo1+ fibroblasts
+#     (non-healer median −0.040 vs healer +0.039), formalised as test S8, q_BH = 0.028.
+# (2) Sample groups from GEO series matrix: foot skin 33 = non-diabetic 11 / diabetic no ulcer 8 /
+#     healing DFU 9 / non-healing DFU 5 (v0.1 had 12/8/8/5, erroneous).
+# (3) Ki-67-exclusion sensitivity analysis and publication figures are complete (b2_03, b4_01).
+#
+# Audit notes added in v0.5 (found while building the bulk layer; each is a real defect, not a stylistic fix):
+# (4) The first draft of the GSE134431 covariate model was run on all 21 samples (df_resid = 18):
+#     the 8 diabetic patients WITHOUT ulcer were silently coded as non-healers. That contamination
+#     produced an apparent adjusted NTRK2 association (p = 0.010). Restricting to the 13 DFU samples
+#     gives p = 0.195 (df_resid = 10). The reported model is the restricted one.
+# (5) GSE134431 releases no age or sex fields. The earlier model string "group + age + sex +
+#     fibroblast_score" therefore described covariates that did not exist (they were constant
+#     placeholders). The model is now built only from fields actually present, and the output table
+#     records which covariates were available per cohort.
+# (6) Two Ensembl identifiers used to map gene symbols onto GSE143735 were wrong
+#     (DCN ENSG00000112313 -> ENSG00000011465; COL1A2 ENSG00000108825 -> ENSG00000164692),
+#     which had silently dropped two of five fibroblast markers from the composition score.
+#     All identifiers were re-verified against MyGene.info on 2026-12-02.
+# (7) GSE143735 transfer failed repeatedly at the per-sample file level (truncated gzip); the
+#     series-level RAW archive was used instead and all 13 count files verified with gzip -t.
+#
+# Remaining pre-submission items: cover letter; regenerate DOCX from this v0.5 file;
+#   optional cloud re-run without downsampling (8 GB local RAM constraint disclosed in Methods).
+
+---
+
+# Title
+Attenuated senescence-associated programmes in Piezo1-positive fibroblasts of non-healing diabetic foot ulcers: a single-cell reanalysis integrating human DRG neuropeptide mapping
+
+# Running title
+Piezo1+ fibroblasts and senescence programmes in DFU
+
+# Abstract (~250 words; PeerJ structured format: four bold subheadings)
+**Background**: Chronic diabetic foot ulcers (DFUs) are marked by aberrant mechanotransduction and fibroblast dysfunction, and the mechanosensitive channel Piezo1 has been proposed as a link between mechanical cues and fibroblast fate — but whether Piezo1-positive fibroblasts represent senescent or repair-competent cells in human wounds, and which neuropeptide axes could connect sensory neurons to wound fibroblasts, is unknown.
+**Methods**: We reprocessed the human dorsal root ganglion (DRG) single-nucleus atlas GSE168243 (5 donors) and the diabetic foot skin single-cell atlas GSE165816 (33 foot-skin samples: 11 non-diabetic, 8 diabetic without ulcer, 9 healing DFU, 5 non-healing DFU) with a seeded Scanpy/Harmony pipeline. Fibroblast states were subclustered, scored for senescence (CDKN/SASP panels) and PIEZO1 expression, and compared with the sample as the statistical unit, including a Ki-67-exclusion sensitivity analysis. We then tested PIEZO1, VGF and NTRK2 against healing outcome in three independent public bulk DFU cohorts (GSE134431 ulcer biopsies, 7 healers/6 non-healers; GSE143735 remote forearm skin, 5/4; GSE269483 paired wound-bed samples from 5 patients at 0% and 50% closure), using sample-level rank tests with within-cohort false-discovery control and no pooling of p values across cohorts.
+**Results**: In human DRG, PIEZO1 was sparse in sensory neurons (1.4–11.9% per subtype) versus PIEZO2 (up to 68%), and 60.6% of PIEZO1-positive neurons co-expressed CALCA (CGRP). In foot skin, the Piezo1-positive fibroblast fraction was numerically lower in non-healing DFUs (mean 13.7% vs 20.7% in healing DFUs; p = 0.24). Strikingly, the cell-cycle-arrest programme of Piezo1-positive fibroblasts was markedly attenuated in non-healing ulcers (median score −0.040 vs +0.039; p = 0.004, q = 0.028), and MKI67-positive proliferative fibroblasts were depleted (0.3% vs 2.3%; p = 0.082), while the SFRP1-positive senescence-like compartment trended higher (58.1% vs 32.9%; p = 0.70). Cross-dataset ranking prioritised VGF–NTRK2 as the top candidate neuro-fibroblast axis (57.9% of Piezo1+ neurons; 32.9% of fibroblasts). In the independent bulk cohorts, however, no candidate was significantly associated with healing after within-cohort correction, and none replicated consistently: PIEZO1 was higher at the healing end in two of three cohorts (rank-biserial +0.60 and +0.87; p = 0.19 and 0.13, the latter rising in 4 of 5 paired patients) but lower in the ulcer-biopsy contrast (−0.38; p = 0.29); VGF was lower or unchanged in all three.
+**Conclusions**: Non-healing DFU fibroblasts — especially their Piezo1-positive subset — lose, rather than accumulate, senescence-associated transcriptional programmes, defining a quiescent, repair-incompetent state. Independent bulk cohorts do not confirm the candidate axis, so the neuropeptidergic component is reported as a ranked hypothesis rather than a replicated association, and the priority for wet-lab work shifts to within-patient Piezo1 protein dynamics during closure.
+
+# Keywords
+Piezo1; diabetic foot ulcer; fibroblast; cellular senescence; mechanotransduction; neuropeptide; single-cell RNA sequencing; reanalysis; bulk validation
+
+---
+
+# 1. Introduction
+
+Wound healing is a mechanically governed process. Fibroblasts integrate extracellular-matrix stiffness, tension, and pressure into transcriptional programs that drive proliferation, migration, and matrix deposition, and dysregulation of this mechanotransduction is implicated both in pathological scarring and in chronic, non-healing wounds [1–3]. The mechanosensitive ion channel Piezo1 is a central node of this biology: it mediates Ca2+ influx downstream of membrane tension, engages PI3K/Akt and YAP/TAZ signalling in dermal fibroblasts, and its pharmacological blockade or conditional deletion shifts fibroblast fate in skin and other organs [1,4,5].
+
+Two hypotheses currently compete in the literature. In fibrotic contexts — hypertrophic scar, keloid, pulmonary fibrosis — chronic Piezo1 over-activation drives myofibroblast activation and matrix stiffening [4,5]. Conversely, the chronic-wound literature suggests the opposite polarity: high-glucose environments blunt Piezo1–PI3K/Akt signalling, and the failure of mechanotransduction — not its excess — may underlie the low-repair phenotype of non-healing wounds [1]. Cellular senescence is widely invoked as the mechanistic bridge between chronic injury and fibroblast dysfunction in DFUs, yet the transcriptional evidence that non-healing wounds are "more senescent" than healing ones rests largely on marker staining in small cohorts. Whether Piezo1-expressing fibroblasts represent a senescent or a repair-competent population in human wounds has not been tested directly, because most evidence derives from isolated cells under engineered mechanical loading.
+
+The neuro-cutaneous axis adds a second, largely ignored layer: sensory nerve endings release neuropeptides (CGRP, substance P, VGF-derived peptides) that act on dermal cells, and denervation or neuropeptide depletion is among the strongest predictors of impaired healing [6–8]. Piezo1 is expressed in nociceptor-lineage sensory neurons [9,10], making it a candidate upstream sensor through which aberrant wound mechanics could reshape neuropeptide output — and thereby fibroblast behaviour — but the identity and abundance of Piezo1-positive sensory neuron subtypes, and the neuropeptide axes they could support in human skin, remain unquantified.
+
+Public single-cell atlases now allow these questions to be addressed at human scale. We reanalysed the human DRG single-nucleus atlas (GSE168243) [9] together with the diabetic foot skin atlas (GSE165816) [11] to ask three questions: (i) which human sensory neuron subtypes express PIEZO1, and which neuropeptides they co-express; (ii) whether a Piezo1-positive fibroblast compartment exists in human wounds, how it relates to healing outcome, and whether it is senescent or proliferative; and (iii) which neuropeptide ligand–receptor axes could plausibly connect the two compartments.
+
+# 2. Methods
+
+## 2.1 Data sources
+GSE168243 (human DRG snRNA-seq; Nguyen et al., eLife 2021) [9] — processed per-preparation count matrices (6 preparations, 5 donors). GSE165816 (DFU scRNA-seq; Theocharidis et al., Nat Commun 2022) [11] — per-sample count matrices; sample-level metadata (tissue, disease status) parsed programmatically from the GEO series matrix. Foot-skin grouping: 11 non-diabetic, 8 diabetic without ulcer, 9 healing DFU, 5 non-healing DFU. Raw FASTQ-level reprocessing was not possible for GSE165816 (processed-only release).
+
+## 2.2 Preprocessing
+Scanpy 1.13.0 / anndata 0.13.4. Per-sample QC: 200 < genes per cell < 6000, mitochondrial fraction < 15%, counts > 1000. Gene whitelist: genes detected in ≥100 cells across the cohort. Per-sample downsampling to ≤1,200 cells (seeded, unbiased with respect to condition) imposed by an 8-GB RAM constraint; a full-cohort re-run without downsampling is planned on a cloud instance before submission. Normalisation (10,000 counts), log1p, 2,000 HVGs, scaling, PCA (30 components), Harmony batch correction (per sample), Leiden clustering (resolution 0.5 major lineages; 0.6 fibroblast subclustering), UMAP.
+
+## 2.3 Annotation and scoring
+DRG classes annotated by canonical marker scoring (nociceptor peptidergic: CALCA/TRPV1/SCN10A/TAC1; non-peptidergic: MRGPRD/P2RX3; pruritogen: NPPB/SSTR2; LTMR/proprioceptor: NEFH/NTRK2/NTRK3/PVALB; glia: MPZ/PLP1/SOX10; etc.). Skin lineages: fibroblast (DCN/LUM/COL1A1), keratinocyte (KRT14/5/10), endothelial (PECAM1/VWF), myeloid (LYZ/CD68), T cell (CD3D), smooth muscle/pericyte (RGS5/ACTA2). Scores: curated cell-cycle-arrest panel (CDKN1A, CDKN2A, CDKN2B, TP53, GLB1, SERPINE1), SASP panel, YAP/TAZ targets (CTGF/CYR61/ANKRD1), neuropeptide receptors (RAMP1, CALCRL, TACR1, NTRK1/2). Positive detection defined as log-normalised count > 0.
+
+## 2.4 Sensitivity analysis (Ki-67 exclusion)
+Proliferating fibroblasts were defined as MKI67-positive cells (the MKI67-positive subcluster 9 was not used in this definition to avoid circularity). All senescence and Piezo1-fraction comparisons were repeated on MKI67-negative fibroblasts. Eight prespecified tests (S1–S8: Piezo1+ fraction with and without proliferating cells; paired within-sample arrest/SASP/YAP differences; arrest/SASP by healing outcome; CDKN2A/CDKN1A/GLB1 detection; SFRP1+ fraction; MKI67+ fraction; sample-level Spearman correlation between PIEZO1 and arrest score; arrest score within Piezo1+ cells) were corrected jointly with Benjamini–Hochberg false-discovery control, and all q values are reported in the repository output table.
+
+## 2.5 Statistics
+The statistical unit was the biological sample (donor/preparation for DRG; patient/sample for DFU). Group comparisons: two-sided Mann–Whitney U; paired within-sample comparisons: Wilcoxon signed-rank; multi-group: Kruskal–Wallis. No cell-level inference was performed at any point. Full audit trail: seeded pipeline (seed 12345), per-sample QC tables, and intermediate objects retained in the public repository.
+
+## 2.6 Reproducibility
+All scripts (Python; versions pinned), derived tables, figure code, the full sensitivity-analysis output and checksums are available at https://github.com/yyx-4113/piezo1-dfu-reanalysis (tag v0.2.4; SHA256SUMS.txt; Release asset piezo1-dfu-reanalysis-v0.2.4.zip). The repository is private during review and will be made public upon acceptance.
+
+## 2.7 Independent bulk validation
+
+Three public bulk cohorts with healing annotation were analysed as separate replication attempts (Table S5). **GSE134431** (Sawaya et al. 2020) [13]: gene-level RPKM from 13 DFU ulcer biopsies classified in the source study as healers (n = 7) or non-healers (n = 6); the 8 diabetic patients without ulcer were excluded because they are not a healing-outcome group. **GSE143735** (Theocharidis et al. 2020) [14]: per-sample STAR counts from forearm whole skin of 13 diabetic patients (5 healers, 4 non-healers, 4 without ulcer; the latter excluded); counts were converted to log2(CPM + 1). **GSE269483** (Wang et al. 2024) [15]: gene-level FPKM from 10 wound-bed samples in 5 patients, taken at 0% and 50% wound closure; log2(FPKM + 1). Gene symbols were mapped with alias lists (PIEZO1/FAM38A, NTRK2/TRKB); Ensembl identifiers used for the count-based cohort were verified against MyGene.info on 2026-12-02.
+
+Two-group cohorts were compared with two-sided Mann–Whitney U on sample-level values, with rank-biserial effect sizes and 1,000-resample bootstrap 95% CIs (seed 12345). The paired cohort was analysed with the exact two-sided Wilcoxon signed-rank test on within-patient differences, with the matched-pairs rank-biserial correlation; the 5 pairs were never treated as 10 independent samples. Benjamini–Hochberg correction was applied within each cohort across the three candidate genes. Exploratory models adjusted for a fibroblast-marker score (mean of DCN, LUM, COL1A1, COL1A2, PDGFRA) and, where the cohort released them, age and sex; covariates were included only if present in the public metadata, and the set actually used is recorded per cohort in `c1_sensitivity_ols.csv`. No p value was pooled across cohorts: the three differ in tissue, platform and design (cross-sectional versus paired), and a pooled estimate would not be interpretable.
+
+# 3. Results
+
+## 3.1 PIEZO1 marks a sparse, predominantly peptidergic subset of human sensory neurons (Figure 1, Figure 2)
+
+Reprocessing of GSE168243 (5 donors, 6 preparations) yielded 1,807 nuclei after quality control, resolved into ten annotated sensory and non-neuronal classes (Figure 1; Methods). PIEZO1 was detected at low rates across all neuronal subtypes (1.4–11.9% of nuclei per subtype), whereas PIEZO2 was robustly expressed in non-peptidergic nociceptors (68.2%), proprioceptors (44.3%), and Aβ low-threshold mechanoreceptors (41.8%) (Figure 2B). This confirms at human scale that PIEZO2, not PIEZO1, is the dominant somatic sensory mechanochannel; claims about Piezo1-mediated mechanosensing at cutaneous nerve endings therefore require protein-local verification in tissue.
+
+Among the 127 PIEZO1-positive nuclei, 60.6% co-expressed CALCA (CGRP) and 52.8% co-expressed TAC1 (substance P); restricting to confidently annotated neurons (n = 38), 57.9% co-expressed VGF (Figure 2C; Table S1). The Piezo1-positive neuronal population is thus predominantly peptidergic, and the CGRP/VGF axes dominate its candidate secretory output — directly informing marker choice (CGRP) for the planned histological co-localisation pilot.
+
+## 3.2 Fibroblast states of the healing and non-healing wound (Figure 3)
+
+From GSE165816 we reprocessed all 33 foot-skin samples (11 non-diabetic, 8 diabetic without ulcer, 9 healing DFU, 5 non-healing DFU; grouping parsed programmatically from the GEO series matrix). After quality control and per-sample downsampling (Methods), 37,280 cells were integrated with Harmony and classified into eight major lineages (Figure 1); 12,694 dermal fibroblasts were subclustered into ten states (Figure 3), including a proliferative MKI67-positive state (subcluster 9), an inflammatory TNFAIP6/SOD2-high state (subcluster 1), an SFRP1/TIMP3/IGFBP2-positive senescence-like state (subcluster 7), and ELN/MFAP5-positive papillary states.
+
+The per-sample fraction of Piezo1-positive fibroblasts was numerically lower in non-healing than in healing ulcers (mean 13.7% ± 6.0 vs 20.7% ± 9.7; medians 11.4% vs 21.1%; Mann–Whitney p = 0.24; Kruskal–Wallis across the four groups p = 0.19; Figure 4A,B). Piezo1 positivity was highest in the proliferative MKI67-positive state (subcluster 9: 38.2% Piezo1+; 65% of its cells from healing DFUs) and the inflammatory state (subcluster 1: 24.6%; 59% healing), and lowest in quiescent and SFRP1-positive states (subclusters 8 and 7: 6.7% and 10.9%) (Figure 3B; Table S2). Given the small non-healing cohort (n = 5), we report this compartment difference as directional only.
+
+## 3.3 Senescence-associated programmes are attenuated — not accumulated — in non-healing DFUs (Figure 4C,D)
+
+We scored each fibroblast for curated cell-cycle-arrest (CDKN1A, CDKN2A, CDKN2B, TP53, GLB1, SERPINE1), SASP, and YAP/TAZ-target panels. Because CDKN-based scores are confounded by cycling cells, all senescence comparisons were repeated after excluding MKI67-positive cells (sensitivity analysis; Methods).
+
+Three findings emerged. First, the cell-cycle-arrest programme of Piezo1-positive fibroblasts — the compartment of primary mechanobiological interest — was markedly attenuated in non-healing ulcers (median within-sample score −0.040 vs +0.039 in healing ulcers; Mann–Whitney p = 0.004, q = 0.028 after Benjamini–Hochberg correction; Figure 4C). Second, the same attenuation was present across all non-proliferating fibroblasts (p = 0.004, q = 0.052), together with lower SASP scores in non-healing wounds (0.069 vs 0.282; p = 0.029, q = 0.157). Within samples, Piezo1-positive fibroblasts showed modestly higher SASP scores than their Piezo1-negative counterparts (p = 0.048, q = 0.157), a weak association that did not survive correction. Third, the MKI67-positive proliferative compartment was depleted in non-healing ulcers (0.3% vs 2.3% of fibroblasts; p = 0.082), whereas the SFRP1-positive senescence-like compartment was numerically expanded (58.1% vs 32.9% of MKI67-negative fibroblasts) but highly variable and non-significant (p = 0.70; Figure 4D). Direct CDKN2A/CDKN1A/GLB1 detection rates did not differ between healing outcomes (all p > 0.23).
+
+Taken together, at the transcriptional level non-healing DFU fibroblasts are not hyper-senescent: they have lost the arrest- and SASP-high programme that accompanies active repair in healing wounds, while a marker-defined senescence-like state trends upward without reaching significance. These cross-sectional data cannot distinguish whether the attenuated programme reflects loss of repair-phase physiology or dilution by a quiescent subpopulation.
+
+## 3.4 Cross-dataset ranking of neuropeptide axes (Figure 2D)
+
+Matching neuropeptide ligands (expressed by DRG neurons) against receptors (expressed by wound fibroblasts) ranked VGF–NTRK2 first (57.9% of Piezo1-positive neurons ligand-positive; 32.9% of fibroblasts receptor-positive; Figure 2D; Table S3). The CGRP axis ranked second on the ligand side (55.3%) but showed weak receptor expression in fibroblasts (RAMP1 7.3%, concentrated in the SFRP1-positive subcluster; CALCRL 4.4%). NK1R (TACR1) was undetectable in wound fibroblasts (0.0%), arguing against a substance P–NK1R axis in this compartment. All receptor-expression comparisons between Piezo1-positive and Piezo1-negative fibroblasts within samples were non-significant (RAMP1 closest at p = 0.077).
+
+## 3.5 Independent bulk cohorts do not confirm a reproducible association (Figure 5)
+
+Because every single-cell result above is directional and rests on five non-healing donors, we asked whether the three candidates behave consistently in independent bulk cohorts that report healing outcome. The cohorts differ in tissue, platform and design, so each was treated as a separate replication attempt; no p value was pooled (Methods 2.7, Table S5).
+
+In **GSE134431** (13 ulcer biopsies) none of the three candidates differed between healers and non-healers, and all three point estimates lay opposite to the single-cell prediction: PIEZO1 mean log2 difference −0.15 (two-sided Mann–Whitney p = 0.29, q = 0.29; rank-biserial −0.38, bootstrap 95% CI −1.00 to +0.24), VGF −0.09 (p = 0.18, q = 0.29; rank-biserial −0.48), NTRK2 −0.12 (p = 0.29, q = 0.29).
+
+In **GSE143735** (remote forearm skin, 5 healers vs 4 non-healers) the direction was concordant for PIEZO1 (mean log2 difference +0.57; p = 0.19, q = 0.57; rank-biserial +0.60, 95% CI −0.20 to +1.00) and for NTRK2 (+0.55; p = 0.56, q = 0.83; rank-biserial +0.30), whereas VGF was effectively unchanged (mean log2 difference +0.02; rank-biserial 0.00; p = 1.00).
+
+**GSE269483** is the only cohort that samples the same wound twice. Across five patients, PIEZO1 rose from 0% to 50% closure in four of five (median paired difference +1.35 log2; exact Wilcoxon signed-rank p = 0.125, q = 0.375; matched-pairs rank-biserial +0.87), while VGF and NTRK2 did not increase (2 of 5 patients each; p = 0.31 and p = 0.44; Figure 5C).
+
+Across the three cohorts PIEZO1 was higher at the healing end in two (rank-biserial +0.60, +0.87) and lower in one (−0.38); VGF was lower in two and unchanged in one; NTRK2 was concordant in one of three (Figure 5D,E). No comparison reached nominal p < 0.05 in any cohort, and none survived within-cohort Benjamini–Hochberg control. Adjusted exploratory models did not change this: after inclusion of the fibroblast-marker score (and age and sex for GSE143735) all candidates remained non-significant (all p ≥ 0.19). Because these models rest on 9–13 samples with up to four parameters, they are reported only to show that the null result is not an artefact of cell-composition confounding, not as effect estimates.
+
+Three design features bound what this can mean. (i) GSE134431 is cross-sectional: one biopsy per patient, with healer status ascertained after sampling, so between-patient differences in ulcer chronicity, bacterial burden and biopsy depth are uncontrolled. (ii) GSE269483 measures within-patient change but in five patients; at n = 5 the exact two-sided signed-rank test cannot return p < 0.0625, so 4 of 5 is the strongest attainable signal short of 5 of 5. (iii) GSE143735 samples remote, intact forearm skin and comes from the same laboratory as the discovery atlas GSE165816, so it is a systemic surrogate that may share donors with the discovery set rather than an independent wound-bed replication.
+
+# 4. Discussion
+
+## 4.1 An "attenuated repair programme" model of chronicity
+
+Our reanalysis supports a model in which the transcriptional phenotype of the non-healing DFU is not senescence *accumulation* but senescence-programme *loss*: fibroblasts in non-healing wounds show reduced cell-cycle-arrest and SASP scores, depletion of the MKI67-positive proliferative compartment (trend), and a directional reduction of the Piezo1-positive fraction — while a marker-defined senescence-like (SFRP1-positive) state trends upward. This reframes the therapeutic paradox noted in the fibrosis literature: chronic wounds do not fail because mechanotransduction or senescence signalling is over-activated, but because the repair-phase programme is transcriptionally silent. The model is consistent with the healer-specific enrichment of inflammatory, SASP-high fibroblasts in the source atlas [11] — which we replicate — and with reports that high-glucose environments blunt fibroblast Piezo1–PI3K/Akt signalling [1].
+
+We emphasise that this cross-sectional finding does not refute the senescence-burden model of chronic wounds built on p16/p21 staining: focal senescent-cell accumulation and cohort-level transcriptional quiescence can coexist, and marker-protein staining, not mRNA abundance, defines the senescent phenotype in tissue. The contradiction is itself the hypothesis our planned histological pilot (multiplex IF for p16/p21/SA-β-gal alongside Piezo1/CGRP) is designed to resolve.
+
+## 4.2 The neural side: a peptidergic Piezo1 population
+
+At the somatic level, human sensory neurons express PIEZO1 sparsely, and its co-expression with CALCA identifies a peptidergic (CGRP) nociceptor identity — a population whose neuropeptide output is depleted in diabetic wounds [6,7]. Because somatic snRNA cannot resolve terminal-local translation, the existence of Piezo1-positive nerve terminals in skin must be verified protein-locally; our histological pilot design (anti-tdTomato-amplified Piezo1-tdTomato reporter with CGRP/NF200/PDGFRα/p16 staining) directly addresses this gap.
+
+## 4.3 VGF–NTRK2 as the top candidate neuro-fibroblast axis
+
+VGF, a secreted neuropeptide abundant in peptidergic neurons, co-expressed in 57.9% of Piezo1-positive neurons, and its receptor NTRK2 (TrkB) was detectable in one-third of wound fibroblasts — the best ligand–receptor match of all axes tested. A VGF-derived peptide, TLQP-21, accelerates diabetic wound healing in mice via angiogenesis and endothelial-progenitor-cell protection through PI3K/AKT/eNOS signalling [12], establishing that VGF peptides are functionally active in the diabetic wound environment; however, that study did not implicate NTRK2, and VGF–TrkB trophic signalling is documented principally in the nervous system. A direct VGF–NTRK2 axis in wound fibroblasts has therefore not been demonstrated and remains a hypothesis generated by our cross-dataset ranking. This axis should be prioritised in conditioned-medium experiments alongside CGRP, with receptor blockade to test NTRK2 dependence.
+
+## 4.4 What this reanalysis cannot establish
+
+Single-cell data lack spatial information: proximity between nerve endings and fibroblast states, and terminal-local Piezo1 protein, can only be established histologically. Ligand–receptor matching across datasets is rank-order inference, not demonstration of communication. Senescence scoring by mRNA cannot resolve lysosomal p16/SA-β-gal positivity. Our analyses are cross-sectional with a small non-healing cohort (n = 5). These limits define, rather than undermine, the follow-up wet-lab programme (paired histology and conditioned-medium experiments; protocol in preparation).
+
+## 4.5 What the bulk check changes
+
+The bulk analysis moves VGF–NTRK2 from a ranked candidate to a hypothesis that the available human data do not support. VGF was lower at the healing end in the ulcer-biopsy cohort and in the paired wound-bed series, and unchanged in remote skin; NTRK2 was concordant in one of three cohorts. We therefore no longer describe VGF–NTRK2 as "the top candidate axis" without qualification: it remains the best ligand–receptor match *within* GSE165816 and GSE168243, which is a statement about co-expression rank, not about association with healing. In the planned conditioned-medium work the VGF arm should be an exploratory secondary aim, with CGRP retained as primary.
+
+PIEZO1 fares better but not well. The two concordant cohorts are the paired wound-bed series — the design that most directly asks whether PIEZO1 rises as a wound closes — and remote skin; the discordant cohort is the cross-sectional ulcer biopsy. Both concordant estimates are imprecise and neither is significant, so the defensible reading is narrow: PIEZO1 abundance at the wound bed may increase during closure in some patients, and cross-sectional healer/non-healer contrasts are too noisy and too confounded to test this. That reading is consistent with the single-cell result, where the Piezo1-positive fraction was also only directionally lower in non-healing ulcers (p = 0.24).
+
+One methodological consequence follows. If the hypothesis is that mechanotransduction capacity changes as a wound closes, the prespecified primary readout should be within-patient change in Piezo1 protein across healing stages, not a healer/non-healer difference; our own bulk results show that the latter design returns unstable directions even when the same transcript is measured in the same tissue type.
+
+# 5. Conclusions
+
+Non-healing DFUs show attenuation, not accumulation, of senescence-associated transcriptional programmes in fibroblasts — most clearly in the Piezo1-positive compartment, where the cell-cycle-arrest programme is significantly reduced after false-discovery correction. Together with depletion of the proliferative compartment and a directional loss of Piezo1-positive fibroblasts, the data define a quiescent, repair-incompetent fibroblast phenotype. These findings are hypothesis-generating: they motivate protein-level histology of nerve endings and fibroblasts and conditioned-medium tests of the VGF–NTRK2 and CGRP axes before any therapeutic inference.
+
+# 6. Data availability
+- GSE168243: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE168243 (Nguyen et al., eLife 2021)
+- GSE165816: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE165816 (Theocharidis et al., Nat Commun 2022)
+- GSE134431: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE134431 (Sawaya et al., Nat Commun 2020)
+- GSE143735: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE143735 (Theocharidis et al., Diabetes 2020)
+- GSE269483: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE269483 (Wang et al., Front Endocrinol 2024; BioProject PRJNA1122122)
+- Analysis code, QC tables, intermediate derived tables, figure code, and the full sensitivity-analysis output (D2s_sensitivity_summary.csv): https://github.com/yyx-4113/piezo1-dfu-reanalysis (tag v0.2.4; SHA256SUMS.txt provided; Release asset piezo1-dfu-reanalysis-v0.2.4.zip attached; will be made public upon acceptance).
+
+# 7. References (all 15 verified against PubMed/GEO/CrossRef on 2026-12-02; DOI and PMID supplied)
+1. Wang S, Li Y, Han Y, et al. The Piezo1-Ca2+-PI3K/Akt signaling axis as a context-dependent mechanotransduction node during skin wound healing. iScience. 2026;29(5):115598. doi:10.1016/j.isci.2026.115598. PMID: 42063549.
+2. Skelton ML, Bhat T, Yu E, Ofori A, Caliari SR. Substrate stiffness and viscoelasticity influence fibroblast senescence. J Biomed Mater Res A. 2026. doi:10.1002/jbm.a.70111. PMID: 40909473.
+3. Zhang H, Luo D, Cai G, Hu M, Fan Z, Li M. Wound healing under the regulation of mechanically active biomaterials: from mechanism exploration to scar prevention. J Control Release. 2026;392:114700. doi:10.1016/j.jconrel.2026.114700. PMID: 41662886.
+4. Liao C, Wang P, Zeng Q, et al. Piezo1-mediated calcium flux transfers mechanosignal to Yes-associated protein to stimulate matrix production in keloid. J Invest Dermatol. 2025;145(11):2869-2881.e9. doi:10.1016/j.jid.2025.03.039. PMID: 40254148.
+5. Xu L, Li T, Cao Y, et al. PIEZO1 mediates periostin+ myofibroblast activation and pulmonary fibrosis in mice. J Clin Invest. 2025;135(11):e184158. doi:10.1172/JCI184158.
+6. Zhou Y, Yang J, Chen L, Yu Q, Yang Y. The neuro-cutaneous axis: the role of nerve cells in wound healing. Biochem Biophys Res Commun. 2025;793:153038. doi:10.1016/j.bbrc.2025.153038. PMID: 41275792.
+7. Li X, Yi M, Song Z, et al. A calcitonin gene-related peptide co-crosslinked hydrogel promotes diabetic wound healing by regulating M2 macrophage polarization and angiogenesis. Acta Biomater. 2025;196:109-122. doi:10.1016/j.actbio.2025.02.046. PMID: 40020959.
+8. Redkiewicz P. The regenerative potential of substance P. Int J Mol Sci. 2022;23(2):750. doi:10.3390/ijms23020750. PMID: 35054936.
+9. Nguyen MQ, von Buchholtz LJ, Reker AN, Ryba NJ, Davidson S, et al. Single-nucleus transcriptomic analysis of human dorsal root ganglion neurons. eLife. 2021;10:e71752. PMID: 34825887. (GSE168243)
+10. Lei M, Wang W, Zhang H, et al. Piezo1 regulates stiffness-dependent DRG axon regeneration via modifying cytoskeletal dynamics. Adv Sci (Weinh). 2024;11:e2405705. doi:10.1002/advs.202405705. PMID: 39514408.
+11. Theocharidis G, Thomas BE, Sarkar D, et al. Single cell transcriptomic landscape of diabetic foot ulcers. Nat Commun. 2022;13(1):181. doi:10.1038/s41467-021-27801-8. PMID: 35013299. (GSE165816)
+12. Fang Y, Zhu Y, Zhang M, Ying H, Xing Y. TLQP-21 facilitates diabetic wound healing by inducing angiogenesis through alleviating high glucose-induced injuries on endothelial progenitor cells. Naunyn Schmiedebergs Arch Pharmacol. 2024;397(7):4993-5004. doi:10.1007/s00210-023-02808-8. PMID: 38183447.
+13. Sawaya AP, Stone RC, Brooks SR, et al. Deregulated immune cell recruitment orchestrated by FOXM1 impairs human diabetic wound healing. Nat Commun. 2020;11(1):4678. doi:10.1038/s41467-020-18276-0. PMID: 32938916. (GSE134431)
+14. Theocharidis G, Baltzis D, Roustit M, et al. Integrated skin transcriptomics and serum multiplex assays reveal novel mechanisms of wound healing in diabetic foot ulcers. Diabetes. 2020;69(10):2157-2169. doi:10.2337/db20-0188. PMID: 32763913. (GSE143735)
+15. Wang G, Wu D, Lu D, Wu H, Cai Y, Meng Q, Liu Z. Sequencing of messenger RNA in the healing process of diabetes foot ulcer. Front Endocrinol (Lausanne). 2024;15:1468301. doi:10.3389/fendo.2024.1468301. PMID: 39624820. (GSE269483)
+
+# 8. Figure legends
+
+**Figure 1. Dataset overview.** (A) UMAP of 37,280 foot-skin cells (GSE165816, 33 samples) coloured by annotated lineage. (B) UMAP coloured by clinical group. (C) Lineage composition by group (percent of group).
+
+**Figure 2. Human DRG neuropeptide mapping.** (A) UMAP of 1,807 DRG nuclei (GSE168243) coloured by annotation. (B) Marker dot plot: PIEZO1 versus PIEZO2 across neuronal and glial classes; dot size = fraction positive, colour = mean log-normalised expression scaled per gene. (C) Co-expression among the 127 PIEZO1-positive nuclei (CALCA 60.6%, TAC1 52.8%; VGF 57.9% among confidently annotated neurons). (D) Ligand–receptor priority ranking: blue = ligand-positive fraction among PIEZO1-positive neurons; orange = receptor-positive fraction among wound fibroblasts.
+
+**Figure 3. Fibroblast states of the diabetic foot.** (A) UMAP of 12,694 fibroblasts coloured by subcluster annotation. (B) Marker dot plot across subclusters (proliferating, inflammatory, senescence-like, papillary, pericyte-like markers and PIEZO1). (C) Subcluster composition by clinical group (percent of group).
+
+**Figure 4. Senescence programmes and the Ki-67-exclusion sensitivity analysis.** (A) Per-sample Piezo1-positive fibroblast fraction, all fibroblasts. (B) Sensitivity analysis: Piezo1-positive fraction after excluding MKI67-positive cells. (C) Cell-cycle-arrest score within Piezo1-positive fibroblasts (median −0.040 non-healing vs +0.039 healing; p = 0.004, q = 0.028). (D) MKI67-positive (proliferative) fraction of fibroblasts. (E) SFRP1-positive fraction among MKI67-negative fibroblasts. (F) Summary of the eight prespecified sensitivity tests (S1–S8) with Benjamini–Hochberg q values; only S3 and S8 survive q < 0.05. Boxes: median and interquartile range; points: individual samples; p values: two-sided Mann–Whitney U on samples.
+
+**Figure 5. Independent bulk-cohort validation of the PIEZO1/VGF/NTRK2 axis.** (A) GSE134431 ulcer biopsies (7 healers, 6 non-healers), log2(RPKM + 1). (B) GSE143735 remote forearm whole skin (5 healers, 4 non-healers), log2(CPM + 1). (C) GSE269483 paired wound-bed samples from five patients at 0% and 50% closure, log2(FPKM + 1); lines connect the same patient across time points (red, rise; blue, fall). (D) Rank-biserial effect sizes for every cohort–gene combination; horizontal lines are bootstrap 95% CIs (defined for the two-group cohorts only), positive values indicate higher expression at the healing end. (E) Direction concordance and limits. p values are two-sided: Mann–Whitney U in A and B, exact Wilcoxon signed-rank in C; q values are Benjamini–Hochberg across the three genes within each cohort. No p value is pooled across cohorts, and no comparison is significant.
+
+# 9. Supplementary tables
+- Table S1: DRG PIEZO1 co-expression table (D1_coexpression_piezo1_neuropeptides.csv)
+- Table S2: fibroblast subcluster × condition cell counts (b2_fibroblast_subcluster_by_condition.csv)
+- Table S3: ligand–receptor priority table (D3_ligand_receptor_priority.csv)
+- Table S4: full sensitivity-analysis summary with BH q values (D2s_sensitivity_summary.csv)
+- Table S5: independent bulk-cohort statistics by gene, with effect sizes, 95% CIs and BH q values (c1_stats_by_gene.csv); direction-concordance summary (c1_direction_concordance.csv); per-patient paired differences for GSE269483 (c1_paired_deltas.csv); exploratory adjusted models with the covariates actually available per cohort (c1_sensitivity_ols.csv)
