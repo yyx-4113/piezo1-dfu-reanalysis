@@ -1,4 +1,4 @@
-# MANIFEST — piezo1-dfu-reanalysis v0.5.1
+# MANIFEST — piezo1-dfu-reanalysis v0.5.2
 
 Every tracked file with its role. Checksums in `SHA256SUMS.txt`.
 Regenerate with: `sha256sum $(git ls-files) > SHA256SUMS.txt` (from repo root, bash).

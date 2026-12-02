@@ -7,7 +7,7 @@
 #   (GSE134431, GSE143735, GSE269483; new Section 2.7, 3.5, 4.5; Figure 5; Table S5; refs 13-15);
 #   abstract updated; Figure 4 legend corrected to the actual six panels (A-F); data availability extended.
 #   Single-cell results and all v0.4 statistics unchanged.
-# Reproducibility package: https://github.com/yyx-4113/piezo1-dfu-reanalysis (tag v0.5.1; SHA256SUMS.txt)
+# Reproducibility package: https://github.com/yyx-4113/piezo1-dfu-reanalysis (tag v0.5.2; SHA256SUMS.txt)
 #
 # Audit notes (inherited from v0.2/v0.4 — all corrections evidence-based):
 # (1) v0.1 headline statistic was a mis-attribution. Correct v0.2 value: two-sided Mann–Whitney
@@ -52,6 +52,13 @@
 #     BH over the fourteen tests (eight prespecified families expanded at score/gene level) gives
 #     q = 0.028 for S3 and for S8; all manuscript q values now come from D2s_sensitivity_summary.csv.
 # (11) Abstract retrimmed to 248 words (PeerJ limit 250) with the subset-specificity caveat included.
+#
+# Audit note added in v0.5.2 (figure-text pass):
+# (12) Fig4 panel F carried two in-figure statements that no longer matched the deposited table:
+#     "BH across 8 tests" (the corrected family is fourteen) and "Only S3/S8 survive BH q < 0.05"
+#     (true, but misleading once S3/S8 are known to be rank-equivalent). The panel was redrawn from
+#     D2s_sensitivity_summary.csv and now states the fourteen-test family and the rho = 0.87
+#     equivalence. Fig1-Fig3 PNG bytes are unchanged by the re-run; only Fig4 differs.
 #
 # Remaining pre-submission items: regenerate DOCX from this file (no pandoc on the current machine);
 #   optional cloud re-run without downsampling (8 GB local RAM constraint disclosed in Methods).
@@ -103,7 +110,7 @@ Proliferating fibroblasts were defined as MKI67-positive cells (the MKI67-positi
 The statistical unit was the biological sample (donor/preparation for DRG; patient/sample for DFU). Group comparisons: two-sided Mann–Whitney U; paired within-sample comparisons: Wilcoxon signed-rank; multi-group: Kruskal–Wallis. No cell-level inference was performed at any point. Full audit trail: seeded pipeline (seed 12345), per-sample QC tables, and intermediate objects retained in the public repository.
 
 ## 2.6 Reproducibility
-All scripts (Python; versions pinned), derived tables, figure code, the full sensitivity-analysis output and checksums are available at https://github.com/yyx-4113/piezo1-dfu-reanalysis (tag v0.5.1; SHA256SUMS.txt; Release asset piezo1-dfu-reanalysis-v0.5.1.zip). The repository is private during review and will be made public upon acceptance.
+All scripts (Python; versions pinned), derived tables, figure code, the full sensitivity-analysis output and checksums are available at https://github.com/yyx-4113/piezo1-dfu-reanalysis (tag v0.5.2; SHA256SUMS.txt; Release asset piezo1-dfu-reanalysis-v0.5.2.zip). The repository is private during review and will be made public upon acceptance.
 
 ## 2.7 Independent bulk validation
 
@@ -189,7 +196,7 @@ Non-healing DFUs show attenuation, not accumulation, of senescence-associated tr
 - GSE134431: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE134431 (Sawaya et al., Nat Commun 2020)
 - GSE143735: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE143735 (Theocharidis et al., Diabetes 2020)
 - GSE269483: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE269483 (Wang et al., Front Endocrinol 2024; BioProject PRJNA1122122)
-- Analysis code, QC tables, intermediate derived tables, figure code, and the full sensitivity-analysis output (D2s_sensitivity_summary.csv): https://github.com/yyx-4113/piezo1-dfu-reanalysis (tag v0.5.1; SHA256SUMS.txt provided; Release asset piezo1-dfu-reanalysis-v0.5.1.zip attached; will be made public upon acceptance).
+- Analysis code, QC tables, intermediate derived tables, figure code, and the full sensitivity-analysis output (D2s_sensitivity_summary.csv): https://github.com/yyx-4113/piezo1-dfu-reanalysis (tag v0.5.2; SHA256SUMS.txt provided; Release asset piezo1-dfu-reanalysis-v0.5.2.zip attached; will be made public upon acceptance).
 
 # 7. References (all 15 verified against PubMed/GEO/CrossRef on 2026-12-02; DOI and PMID supplied)
 1. Wang S, Li Y, Han Y, et al. The Piezo1-Ca2+-PI3K/Akt signaling axis as a context-dependent mechanotransduction node during skin wound healing. iScience. 2026;29(5):115598. doi:10.1016/j.isci.2026.115598. PMID: 42063549.

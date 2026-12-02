@@ -412,12 +412,13 @@ def main() -> None:
         ("S8  Arrest in PIEZO1+", "S8_arrest_in_piezo1pos_nonhealer_vs_healer"),
     ]
     txt = ["Sample unit = patient (n = 9 healer / 5 non-healer).",
-           "Two-sided Mann–Whitney U; BH across 8 tests.", ""]
+           "Two-sided Mann–Whitney U; BH across 14 tests.", ""]
     for disp, key in rows:
         if key in sens.index:
             r = sens.loc[key]
             txt.append(f"{disp:<23} p={r['p']:.3f}  q={r['q_BH']:.3f}")
-    txt += ["", "Only S3/S8 survive BH q < 0.05."]
+    txt += ["", "S3 and S8 are rank-equivalent (rho=0.87,",
+            "identical p): one finding, not two."]
     axs.text(0.02, 0.95, "\n".join(txt), transform=axs.transAxes,
              fontsize=6.8, va="top", family="DejaVu Sans Mono")
     panel_label(axs, "F")
