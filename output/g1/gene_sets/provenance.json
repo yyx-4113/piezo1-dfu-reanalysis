@@ -1,0 +1,12 @@
+{
+  "msigdbr_version": "7.5.1",
+  "species": "Homo sapiens",
+  "exported": ["GOBP_CELLULAR_SENESCENCE", "REACTOME_CELLULAR_SENESCENCE"],
+  "missing_requested": ["GOBP_CELLULAR_QUIESCENCE", "GOBP_NEGATIVE_REGULATION_OF_CELL_PROLIFERATION", "GOBP_REGULATION_OF_CELLULAR_SENESCENCE", "SAUL_SEN_MAYO"],
+  "n_genes_per_set": {
+    "GOBP_CELLULAR_SENESCENCE": 91,
+    "REACTOME_CELLULAR_SENESCENCE": 196
+  },
+  "exported_at": "2026-12-03 05:31:23 UTC",
+  "note": "Gene symbols as packaged by msigdbr (MSigDB official). No manual curation."
+}

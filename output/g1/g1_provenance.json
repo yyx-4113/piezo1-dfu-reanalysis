@@ -1,0 +1,43 @@
+{
+  "script": "g1_01_gene_set_robustness.py",
+  "archived_primary": {
+    "source": "bioinfo/output/b2/D2s_sensitivity_summary.csv:S3",
+    "U": 2.0,
+    "p": 0.003996003996003996,
+    "q": 0.027972027972027972,
+    "med_h": 0.007611670099270899,
+    "med_nh": -0.0305497529620216
+  },
+  "v0_reproduction": {
+    "maxabsdiff": 0.0,
+    "rho": 1.0,
+    "gate": "PASS"
+  },
+  "gene_sets": {
+    "senmayo_125": {
+      "file": "SAUL_SEN_MAYO.v2023.2.Hs.gmt",
+      "sha256": "45bd7eb5f0ebb5cd744ccee310aa169ef217b9524a10eac352cf566d1a460293",
+      "origin": "MSigDB v2023.2 mirror (125 genes incl. CCL3L1; v2025.1 drops CCL3L1; published set = 125, Saul D et al. Nat Commun 2022, PMID 35974106, DOI 10.1038/s41467-022-32552-1)"
+    },
+    "gobp_cellular_senescence": {
+      "source": "msigdbr 7.5.1 (MSigDB official, offline)"
+    },
+    "reactome_cellular_senescence": {
+      "source": "msigdbr 7.5.1 (MSigDB official, offline)"
+    },
+    "orig6": {
+      "source": "bioinfo/scripts/b2_02_fibroblast_senescence.py:SENESCENCE_PANEL"
+    }
+  },
+  "test": {
+    "unit": "per-sample mean over MKI67- (non-cluster-9) fibroblasts",
+    "samples": "9 healer vs 5 nonhealer (GSE165816, downsampled main analysis)",
+    "test": "exact two-sided Mann-Whitney; rb = 2*U_healer/45 - 1"
+  },
+  "null": {
+    "n_draws": 200,
+    "seed": 12345,
+    "two_sided_emp_p": 0.02,
+    "one_sided_emp_p": 0.015
+  }
+}

@@ -1,0 +1,4 @@
+gene,n_cells,spearman_r,p,pooled_note
+SERPINE1,12450,0.14866558691131224,1.8588623790325439e-62,"pooled over all nonprolif fibroblasts, all 33 samples"
+CDKN2A,12450,0.045732424102313096,3.3085990995105693e-07,"pooled over all nonprolif fibroblasts, all 33 samples"
+CDKN1A,12450,0.03162016661618627,0.00041761797298714556,"pooled over all nonprolif fibroblasts, all 33 samples"

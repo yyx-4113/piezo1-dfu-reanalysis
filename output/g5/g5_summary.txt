@@ -1,0 +1,65 @@
+G5 — cross-species conservation (GSE326622, mouse wound scRNA)
+========================================================================
+samples: ['GDB_POD0', 'GDB_POD2', 'GDB_POD7', 'GDB_POD30', 'PDB_POD0', 'PDB_POD2', 'PDB_POD7', 'PDB_POD30', 'NDB_POD0', 'NDB_POD2', 'NDB_POD7', 'NDB_POD30']
+
+Fibroblasts per sample (group x POD):
+   sample  n_fib  n_fib_nonprolif  piezo1_frac_all  piezo1_frac_nonprolif
+ GDB_POD0    221              219         0.366516               0.365297
+ GDB_POD2   2809             2459         0.268067               0.240748
+ GDB_POD7  14677            13158         0.252436               0.238866
+GDB_POD30   2228             2143         0.494614               0.497434
+ PDB_POD0   1194             1183         0.332496               0.331361
+ PDB_POD2    410              356         0.417073               0.387640
+ PDB_POD7   3419             2976         0.140684               0.137433
+PDB_POD30    865              814         0.551445               0.542998
+ NDB_POD0   3321             3196         0.148449               0.144243
+ NDB_POD2  11810            10387         0.117104               0.102917
+ NDB_POD7  16932            15430         0.140621               0.135839
+NDB_POD30    631              610         0.354992               0.354098
+
+Per-cell Spearman(Piezo1, gene) in nonprolif fibroblasts:
+   sample     gene  n_cells  spearman_r            p
+ GDB_POD0   Cdkn2a      219    0.020118 7.671999e-01
+ GDB_POD0 Serpine1      219    0.284046 1.975275e-05
+ GDB_POD0   Cdkn1a      219    0.186000 5.763669e-03
+ GDB_POD2   Cdkn2a     2459    0.023123 2.517063e-01
+ GDB_POD2 Serpine1     2459    0.112097 2.497549e-08
+ GDB_POD2   Cdkn1a     2459    0.059529 3.146428e-03
+ GDB_POD7   Cdkn2a    13158    0.032209 2.197055e-04
+ GDB_POD7 Serpine1    13158    0.066598 2.056099e-14
+ GDB_POD7   Cdkn1a    13158    0.041982 1.454927e-06
+GDB_POD30   Cdkn2a     2143    0.147495 6.814640e-12
+GDB_POD30 Serpine1     2143    0.330158 1.142571e-55
+GDB_POD30   Cdkn1a     2143    0.176873 1.607296e-16
+ PDB_POD0   Cdkn2a     1183   -0.020825 4.742387e-01
+ PDB_POD0 Serpine1     1183    0.204317 1.293616e-12
+ PDB_POD0   Cdkn1a     1183    0.255896 3.839898e-19
+ PDB_POD2   Cdkn2a      356    0.059087 2.661789e-01
+ PDB_POD2 Serpine1      356    0.189496 3.238164e-04
+ PDB_POD2   Cdkn1a      356    0.203516 1.101905e-04
+ PDB_POD7   Cdkn2a     2976    0.129294 1.440337e-12
+ PDB_POD7 Serpine1     2976    0.171421 4.627724e-21
+ PDB_POD7   Cdkn1a     2976    0.093364 3.355914e-07
+PDB_POD30   Cdkn2a      814    0.043971 2.101311e-01
+PDB_POD30 Serpine1      814    0.337667 3.704954e-23
+PDB_POD30   Cdkn1a      814    0.215849 4.897282e-10
+ NDB_POD0   Cdkn2a     3196   -0.011556 5.137157e-01
+ NDB_POD0 Serpine1     3196    0.082078 3.381914e-06
+ NDB_POD0   Cdkn1a     3196    0.056338 1.441307e-03
+ NDB_POD2   Cdkn2a    10387    0.007635 4.365247e-01
+ NDB_POD2 Serpine1    10387    0.053580 4.655913e-08
+ NDB_POD2   Cdkn1a    10387    0.047576 1.229037e-06
+ NDB_POD7   Cdkn2a    15430    0.010966 1.731729e-01
+ NDB_POD7 Serpine1    15430    0.031654 8.399837e-05
+ NDB_POD7   Cdkn1a    15430    0.022853 4.526964e-03
+NDB_POD30   Cdkn2a      610    0.079659 4.923718e-02
+NDB_POD30 Serpine1      610    0.095030 1.889640e-02
+NDB_POD30   Cdkn1a      610    0.098910 1.452991e-02
+
+Paired Serpine1 (Piezo1+ vs -): {'n_samples': 12, 'wilcoxon_stat': 0.0, 'p': 0.00048828125}
+
+Human discovery-cohort counterparts (pooled, nonprolif fibroblasts):
+    gene  n_cells  spearman_r            p               pooled
+SERPINE1    12450    0.148666 1.858862e-62 all 27k? see n_cells
+  CDKN2A    12450    0.045732 3.308599e-07 all 27k? see n_cells
+  CDKN1A    12450    0.031620 4.176180e-04 all 27k? see n_cells

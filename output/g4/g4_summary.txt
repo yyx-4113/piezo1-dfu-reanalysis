@@ -1,0 +1,36 @@
+G4 effect size & sample size (discovery cohort GSE165816, main/downsampled)
+========================================================================
+arrest_nonprolif: Hedges g = 1.941, rb = 0.911, exact p = 0.0040
+rb assertion vs D2s_sensitivity_summary.csv S3: PASS
+
+IMPORTANT honesty note:
+  - effect size is estimated from ONE cohort (n=14) whose external
+    replication attempts were negative (C1 bulk x3, C3 scRNA p=1.0);
+  - sample sizes below are therefore OPTIMISTIC lower bounds assuming
+    the discovery effect is real;
+  - a replication attempt powered at these n would have ~50% chance
+    of non-replication even under the optimistic assumption (winner's
+    curse: observed d overestimates true d in small studies).
+
+MDE: existing 9H vs 5NH design has power 0.8 only for d >= 1.75
+     (observed d = 1.941 -> design is adequate ONLY if the true effect
+      equals the point estimate; any shrinkage breaks it)
+
+Power table (alpha=0.05 two-sided, target 0.8):
+ n_per_group                   design  power_t_exact  power_mwu_sim  meets_power80
+           5                 balanced       0.766734         0.6394          False
+           8                 balanced       0.949994         0.9398           True
+          10                 balanced       0.983795         0.9755           True
+          12                 balanced       0.995044         0.9922           True
+          15                 balanced       0.999229         0.9983           True
+          20                 balanced       0.999971         0.9999           True
+          25                 balanced       0.999999         1.0000           True
+          30                 balanced       1.000000         1.0000           True
+          15  15:8 (healer:nonhealer)       0.988198         0.9820           True
+          20 20:10 (healer:nonhealer)       0.997974         0.9965           True
+          30 30:15 (healer:nonhealer)       0.999973         1.0000           True
+
+Binary endpoints (two-proportion, normal approx, n per group):
+  endpoint  prop_healer  prop_nonhealer  n_per_group_normal_approx
+CDKN2A_pos     0.040609        0.026109                     2407.0
+  GLB1_pos     0.259673        0.194106                      640.0

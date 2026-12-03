@@ -1,0 +1,54 @@
+G2 — composition vs state decomposition
+========================================================================
+PART A — scRNA dilution demo (foot_integrated, plain ORIG6 log1p mean,
+        9H vs 5NH exact MWU; rb positive = healer higher):
+
+                           cell_set           score_col  n_cells  n_samples        p        rb  mean_healer  mean_nonhealer  median_healer  median_nonhealer
+fibroblast_nonprolif_ARCHIVED_SCORE s_cell_cycle_arrest     5638         14 0.003996  0.911111     0.019575       -0.032773       0.007612         -0.030550
+           fibroblast_nonprolif_SFT                s_ft     5638         14 0.006993  0.866667    -0.055769       -0.104946      -0.060549         -0.098716
+                     fibroblast_all                s_ft     5813         14 0.006993  0.866667    -0.054275       -0.105451      -0.060135         -0.099073
+                lineage_Endothelial                s_ft     1596         14 0.041958  0.688889     0.017393       -0.039603       0.025358         -0.027478
+               lineage_Keratinocyte                s_ft     1423         14 0.797203  0.111111     0.093571        0.070820       0.100558          0.056000
+                    lineage_Myeloid                s_ft     1884         14 0.028971  0.733333     0.021611       -0.034006       0.007761         -0.036695
+                   lineage_Neuronal                s_ft       89         14 0.518482  0.244444    -0.045401       -0.081959      -0.062891         -0.096995
+     lineage_Smooth_muscle_Pericyte                s_ft     2896         14 0.363636 -0.333333    -0.100340       -0.069965      -0.115887         -0.074299
+                     lineage_T_cell                s_ft     1502         14 0.518482  0.244444    -0.040720       -0.054657      -0.042531         -0.048447
+                    lineage_Unclear                s_ft     1597         14 0.239760  0.422222    -0.033632       -0.061072      -0.030820         -0.063606
+                          all_cells                s_ft    16800         14 0.437562  0.288889    -0.029762       -0.047654      -0.032136         -0.050940
+
+Interpretation: if rb collapses as non-fibroblast cells enter the
+per-sample average, bulk whole-tissue cohorts are diluted even when
+the fibroblast-intrinsic effect is real. This is an upper-bound
+argument (same tissue, same cohort); real bulk cohorts differ further
+in platform and tissue handling.
+
+PART B — bulk cohorts (EXPLORATORY / post-hoc, NOT confirmatory;
+        per G1 report, SERPINE1-in-bulk tests are post-hoc):
+
+   cohort                     metric        p        rb                      note
+GSE134431             orig6_sig_mean 0.533800  0.238095                          
+GSE134431                fib_content 0.294872  0.380952                          
+GSE134431                     CDKN1A 0.730769 -0.142857                          
+GSE134431                     CDKN2A 0.365967  0.333333                          
+GSE134431                     CDKN2B 0.835664 -0.095238                          
+GSE134431                       TP53 0.835664 -0.095238                          
+GSE134431                       GLB1 0.294872  0.380952                          
+GSE134431                   SERPINE1 0.294872  0.380952                          
+GSE134431 SPEARMAN_sig_vs_fibcontent      NaN  0.440260               exploratory
+GSE143735             orig6_sig_mean 0.063492  0.800000                          
+GSE143735                fib_content 0.730159  0.200000                          
+GSE143735                     CDKN1A 0.730159  0.200000                          
+GSE143735                     CDKN2A 0.063492  0.800000                          
+GSE143735                       TP53 0.730159  0.200000                          
+GSE143735                       GLB1 0.730159 -0.200000                          
+GSE143735                   SERPINE1 0.015873  1.000000                          
+GSE143735 SPEARMAN_sig_vs_fibcontent      NaN -0.148352               exploratory
+GSE269483             orig6_sig_mean 0.125000  0.600000 paired diff median=+0.438
+GSE269483                fib_content 0.312500  0.600000 paired diff median=+1.577
+GSE269483                     CDKN1A 0.625000 -0.200000 paired diff median=-0.031
+GSE269483                     CDKN2A 0.062500  1.000000 paired diff median=+0.292
+GSE269483                     CDKN2B 0.062500  1.000000 paired diff median=+2.202
+GSE269483                       TP53 0.312500  0.600000 paired diff median=+1.070
+GSE269483                       GLB1 0.187500 -0.600000 paired diff median=-0.482
+GSE269483                   SERPINE1 1.000000  0.200000 paired diff median=+0.198
+GSE269483 SPEARMAN_sig_vs_fibcontent      NaN  0.721212               exploratory

@@ -1,0 +1,13 @@
+sample,has_Cdkn2a,has_CDKN2A,has_mt_prefix,n_cells_raw,n_cells_qc
+GDB_POD0,True,False,True,3753,3394
+GDB_POD2,True,False,True,26381,24672
+GDB_POD7,True,False,True,30239,29418
+GDB_POD30,True,False,True,6648,6201
+PDB_POD0,True,False,True,7551,7078
+PDB_POD2,True,False,True,4096,3625
+PDB_POD7,True,False,True,7101,6239
+PDB_POD30,True,False,True,9535,7808
+NDB_POD0,True,False,True,14203,13938
+NDB_POD2,True,False,True,37468,37333
+NDB_POD7,True,False,True,28623,28599
+NDB_POD30,True,False,True,5756,4543

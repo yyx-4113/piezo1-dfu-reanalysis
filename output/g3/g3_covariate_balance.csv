@@ -1,0 +1,7 @@
+covariate,n_healer,n_nonhealer,median_healer,median_nonhealer,p,note
+age,9,5,63.0,54.0,0.2829257951044859,
+bmi,9,5,36.79348700376405,31.80418646045427,1.0,
+hba1c,5,5,9.5,7.0,0.11384629800665805,
+wound_area,9,5,1.0,1.0,0.6392615156376331,
+dm_duration,8,5,13.0,2.0,0.6038992167161565,
+sex,9,5,,,,"{'F': {'DFU_healer': 7, 'DFU_nonhealer': 2}, 'M': {'DFU_healer': 2, 'DFU_nonhealer': 3}}"

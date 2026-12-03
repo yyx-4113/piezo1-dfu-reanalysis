@@ -13,7 +13,7 @@ authors:
     affiliation: >-
       The Second Affiliated Hospital of Fujian University of Traditional
       Chinese Medicine, Fuzhou, Fujian 350003, China
-version: v0.8.9
+version: v0.9.0
 date-released: 2026-12-03
 license: MIT
 doi: 10.5281/zenodo.24758671
@@ -32,7 +32,7 @@ identifiers:
     description: Version DOI of the v0.8.8 snapshot (superseded)
   - type: doi
     value: 10.5281/zenodo.24767599
-    description: Version DOI of the v0.8.9 snapshot (the version this file belongs to)
+    description: Version DOI of the v0.8.9 snapshot (superseded)
 repository-code: https://github.com/yyx-4113/piezo1-dfu-reanalysis
 keywords:
   - Piezo1
@@ -103,3 +103,12 @@ references:
         given-names: D.
     year: 2025
     doi: 10.1016/j.jid.2024.07.017
+  - type: dataset
+    title: >-
+      Mechanotransduction unifies healthy nondiabetic wound healing over time
+      by promoting a Cd14+/C1qa+ fibroblast subpopulation (GSE326622)
+    authors:
+      - family-names: Berryman
+        given-names: K. S.
+    year: 2026
+    doi: 10.1016/j.jid.2026.02.027

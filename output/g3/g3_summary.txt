@@ -1,0 +1,41 @@
+G3 — donor covariates & sample independence (GSE165816)
+source: Supplementary Dataset 4 (clinical details), Nat Commun 2022
+  PMID 35013299; archived xlsx sha256 f40c571a...37584
+========================================================================
+
+T5 INDEPENDENCE AUDIT — same-patient duplicate FOOT samples:
+ patient_id  n_foot_samples                   gsm                  conditions clinical_group
+          1               2 GSM5050527;GSM5050547       DFU_healer;DFU_healer          DFU-H
+          5               2 GSM5050557;GSM5050558 DFU_nonhealer;DFU_nonhealer         DFU-NH
+          7               2 GSM5050531;GSM5050532       DFU_healer;DFU_healer          DFU-H
+  -> The v0.8.4 audit-note claim '9 heal and 5 non-heal samples are
+     all distinct patients' is CONTRADICTED by the authors' own
+     clinical table (see rows above). Consequence: patient-level
+     inference uses the T4 aggregation.
+
+T4 PATIENT-LEVEL REANALYSIS of the primary S3 endpoint:
+endpoint  n_healer_patients  n_nonhealer_patients  U_nh        p       rb  min_p_possible  mean_healer  mean_nonhealer
+  arrest                  7                     4   0.0 0.006061 1.000000        0.006061     0.014966       -0.030956
+    sasp                  7                     4   5.0 0.109091 0.642857        0.006061     0.286986        0.139302
+
+T2 covariate balance (healer vs nonhealer, samples):
+  covariate  n_healer  n_nonhealer  median_healer  median_nonhealer        p                                                                                     note
+        age         9            5      63.000000         54.000000 0.282926                                                                                         
+        bmi         9            5      36.793487         31.804186 1.000000                                                                                         
+      hba1c         5            5       9.500000          7.000000 0.113846                                                                                         
+ wound_area         9            5       1.000000          1.000000 0.639262                                                                                         
+dm_duration         8            5      13.000000          2.000000 0.603899                                                                                         
+        sex         9            5            NaN               NaN      NaN {'F': {'DFU_healer': 7, 'DFU_nonhealer': 2}, 'M': {'DFU_healer': 2, 'DFU_nonhealer': 3}}
+
+T3 Spearman(covariate, score):
+  covariate            score  n  spearman_r        p
+        age arrest_nonprolif 14    0.482312 0.080701
+        age   SASP_nonprolif 14    0.137171 0.640059
+        bmi arrest_nonprolif 14   -0.011025 0.970160
+        bmi   SASP_nonprolif 14    0.013231 0.964195
+      hba1c arrest_nonprolif 10    0.385337 0.271480
+      hba1c   SASP_nonprolif 10    0.263008 0.462843
+ wound_area arrest_nonprolif 14    0.432675 0.122290
+ wound_area   SASP_nonprolif 14    0.017660 0.952218
+dm_duration arrest_nonprolif 13    0.319914 0.286618
+dm_duration   SASP_nonprolif 13    0.472916 0.102659

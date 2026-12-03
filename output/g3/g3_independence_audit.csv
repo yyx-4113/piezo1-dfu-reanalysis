@@ -1,0 +1,4 @@
+patient_id,n_foot_samples,gsm,conditions,clinical_group
+1,2,GSM5050527;GSM5050547,DFU_healer;DFU_healer,DFU-H
+5,2,GSM5050557;GSM5050558,DFU_nonhealer;DFU_nonhealer,DFU-NH
+7,2,GSM5050531;GSM5050532,DFU_healer;DFU_healer,DFU-H

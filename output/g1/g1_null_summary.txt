@@ -1,0 +1,6 @@
+G1 random null (200 draws, 6-gene signatures, same pipeline)
+pool: genes detected in >=1% fibroblasts, ORIG6 excluded, seed 12345
+orig6 rb = 0.9111
+null |rb| >= |rb_orig| (two-sided empirical p) = 0.0200
+null rb >= rb_orig (one-sided, same direction) = 0.0150
+null rb quantiles: 5%=-0.6444 50%=0.0444 95%=0.6889

@@ -1,0 +1,12 @@
+n_per_group,design,power_t_exact,power_mwu_sim,meets_power80
+5,balanced,0.7667341397255812,0.6394,False
+8,balanced,0.9499942582500894,0.9398,True
+10,balanced,0.98379485482665,0.9755,True
+12,balanced,0.9950437794687119,0.9922,True
+15,balanced,0.9992292174067827,0.9983,True
+20,balanced,0.9999706422270186,0.9999,True
+25,balanced,0.9999990383026,1.0,True
+30,balanced,0.9999999718074531,1.0,True
+15,15:8 (healer:nonhealer),0.9881980571463335,0.982,True
+20,20:10 (healer:nonhealer),0.9979742525232683,0.9965,True
+30,30:15 (healer:nonhealer),0.9999729502165173,1.0,True
