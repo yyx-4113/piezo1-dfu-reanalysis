@@ -7,7 +7,7 @@ Reproducible pipeline for the single-cell reanalysis manuscript:
 > Yongxin Yang (single author)
 >
 > **DOI (all versions)**: [10.5281/zenodo.24758671](https://doi.org/10.5281/zenodo.24758671) — concept DOI, stable across archived versions.
-> This snapshot is archived as [10.5281/zenodo.24764115](https://doi.org/10.5281/zenodo.24764115).
+> This snapshot is archived as [10.5281/zenodo.24767599](https://doi.org/10.5281/zenodo.24767599).
 
 ## Overview
 
