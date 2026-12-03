@@ -77,6 +77,24 @@ git status --short        # SHA256SUMS.txt 应已在同一提交内
 
 - 已发布的 tag 不重写（Zenodo 已归档快照）。清单不全只能靠**下一个版本**修正，并让手稿 DAS 与 cover letter 都指向那个版本；在修正前，任何对外文本都**不要写具体文件数**。
 
+## 4d. 清单必须按"提交内容"（blob）算哈希，不能按工作区文件算（v0.9.2 实战教训）
+
+v0.9.2 的 Release 工作流在第一步就红了：`sha256sum -c SHA256SUMS.txt` 失败，只有一条不符——`output/g6/g6_run.log`。
+
+根因：本机 `core.autocrlf=true`，该日志在磁盘上是 CRLF、在仓库里是 LF。旧清单用 `git ls-files | xargs sha256sum` 直接从**工作区**算哈希，于是把 CRLF 的哈希写进了清单；而 CI 与 Zenodo 归档 checkout 出来的是 LF，怎么算都对不上。计数门（4c）照样通过——**计数只证明"行数够"，不证明"哈希对"**，这正是"门禁自洽≠内容正确"的又一实例。
+
+正确做法（仓库根目录，已提供 `make_sums.py`）：
+
+```bash
+git add -A
+python make_sums.py     # 按 index blob 计算，并同时跑计数门与逐条哈希门
+git add SHA256SUMS.txt
+```
+
+`make_sums.py` 用 `git cat-file blob :<path>`（索引里的规范化内容），并断言每条哈希都能对上它所命名的 blob；两道门都打印 `MANIFEST_COUNT_OK` / `MANIFEST_HASHES_OK`。
+
+附带教训：**任何"校验门"都要用它能捕获的错误类型去验证一次**。清单只在 Windows 工作区自洽，换一台机器做 checkout 就会炸——这不是运气问题，是哈希对象选错了。
+
 ## 5. 手稿数据可用性声明（DAS）联动
 
 投稿时手稿 §6 Data availability 写入**实名仓库 URL**：
