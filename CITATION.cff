@@ -13,7 +13,7 @@ authors:
     affiliation: >-
       The Second Affiliated Hospital of Fujian University of Traditional
       Chinese Medicine, Fuzhou, Fujian 350003, China
-version: v0.8.8
+version: v0.8.9
 date-released: 2026-12-03
 license: MIT
 doi: 10.5281/zenodo.24758671
@@ -29,7 +29,7 @@ identifiers:
     description: Version DOI of the v0.8.5 snapshot
   - type: doi
     value: 10.5281/zenodo.24764115
-    description: Version DOI of the v0.8.8 snapshot (the version this file belongs to)
+    description: Version DOI of the v0.8.8 snapshot (superseded)
 repository-code: https://github.com/yyx-4113/piezo1-dfu-reanalysis
 keywords:
   - Piezo1

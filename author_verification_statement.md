@@ -6,7 +6,7 @@
 
 I performed all analyses in this reanalysis personally, using only publicly deposited data (GSE168243, GSE165816, GSE134431, GSE143735, GSE269483, GSE231643), and I verified the following:
 
-1. Every numerical claim in manuscript v0.8.8 was recomputed from the repository outputs and can be traced to a specific file listed in `MANIFEST.md` (audit trail: per-sample QC tables, per-sample combined sensitivity table `D2s_per_sample_combined.csv`, sensitivity summary `D2s_sensitivity_summary.csv`, bulk-cohort tables `c1_stats_by_gene.csv`, `c1_paired_deltas.csv`, `c1_direction_concordance.csv`, the external replication outputs `c3_primary_and_secondary.csv` and `c3_sensitivity.csv`, and the full-cohort comparison `Table_S6_fullrun_sensitivity.csv`).
+1. Every numerical claim in manuscript v0.8.9 was recomputed from the repository outputs and can be traced to a specific file listed in `MANIFEST.md` (audit trail: per-sample QC tables, per-sample combined sensitivity table `D2s_per_sample_combined.csv`, sensitivity summary `D2s_sensitivity_summary.csv`, bulk-cohort tables `c1_stats_by_gene.csv`, `c1_paired_deltas.csv`, `c1_direction_concordance.csv`, the external replication outputs `c3_primary_and_secondary.csv` and `c3_sensitivity.csv`, and the full-cohort comparison `Table_S6_fullrun_sensitivity.csv`).
 
 2. A previous draft (v0.1) contained one misattributed statistic (a p value from a senescence-score comparison incorrectly attached to a Piezo1-fraction comparison) and an incorrect sample-group count (12/8/8/5 instead of the GEO series-matrix values 11/8/9/5). Both were identified during an internal consistency audit on 2026-12-02 and corrected in v0.2. The corrected values were re-derived independently from the deposited per-sample tables.
 

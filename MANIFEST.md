@@ -1,4 +1,4 @@
-# MANIFEST — piezo1-dfu-reanalysis v0.8.8
+# MANIFEST — piezo1-dfu-reanalysis v0.8.9
 
 Every tracked file with its role. Checksums in `SHA256SUMS.txt`.
 Regenerate with: `git ls-files | grep -v '^SHA256SUMS.txt$' | xargs -d '\n' sha256sum > SHA256SUMS.txt` (from repo root, bash).
@@ -109,8 +109,8 @@ All text outputs are LF-terminated by construction.
 
 ## manuscript/
 
-`piezo1-dfu-reanalysis-manuscript_v0.8.8.md` — current manuscript source. v0.8.4 corrected the S7 sample scope, the 4-vs-3 minimum p, and four round-1 items that had not been applied (audit notes 28–31); v0.8.5 replaced the previously unbacked 'reserved DOI' with the real Zenodo concept DOI 10.5281/zenodo.24758671 (audit note 32); v0.8.6 put the reference list into PLOS Vancouver form (first six authors then et al., numbered by first appearance); v0.8.7 added the AI-use disclosure PLOS requires in the body of the article; v0.8.8 retitled the external component from "external validation" to "external replication attempts" and renamed the three in-body labels that still said validation, because all four external analyses were null (audit note 36).
-`piezo1-dfu-reanalysis-manuscript_v0.8.8.docx` — submission build of the above (104 blocks, 7,881 words, text-identity gate passed).
+`piezo1-dfu-reanalysis-manuscript_v0.8.9.md` — current manuscript source. v0.8.9 rewrites the supporting-information section into the PLOS form (eight captions at the end of the manuscript, "S1 Table" rather than "Table S1") and ships S1_Table.csv through S7_Table.xlsx and S1_Fig.tif with the submission; no analysis, number, table or figure changed. `piezo1-dfu-reanalysis-manuscript_v0.8.8.md` — previous draft. v0.8.4 corrected the S7 sample scope, the 4-vs-3 minimum p, and four round-1 items that had not been applied (audit notes 28–31); v0.8.5 replaced the previously unbacked 'reserved DOI' with the real Zenodo concept DOI 10.5281/zenodo.24758671 (audit note 32); v0.8.6 put the reference list into PLOS Vancouver form (first six authors then et al., numbered by first appearance); v0.8.7 added the AI-use disclosure PLOS requires in the body of the article; v0.8.8 retitled the external component from "external validation" to "external replication attempts" and renamed the three in-body labels that still said validation, because all four external analyses were null (audit note 36).
+`piezo1-dfu-reanalysis-manuscript_v0.8.9.docx` — submission build of the above (110 blocks, 8,001 words, text-identity gate passed). `piezo1-dfu-reanalysis-manuscript_v0.8.8.docx` — previous submission build (104 blocks, 7,881 words).
 `piezo1-dfu-reanalysis-manuscript_v0.8.5.md` / `.docx` — previous archived draft, retained for audit.
 `piezo1-dfu-reanalysis-manuscript_v0.5.md` — previous submission draft (bulk layer only), retained for audit.
 `piezo1-dfu-reanalysis-manuscript_v0.2.md` — earliest draft, retained for audit.
