@@ -38,7 +38,10 @@ identifiers:
     description: Version DOI of the v0.9.0 snapshot (superseded)
   - type: doi
     value: 10.5281/zenodo.24774170
-    description: Version DOI of the v0.9.1 snapshot (current)
+    description: Version DOI of the v0.9.1 snapshot (superseded)
+  - type: doi
+    value: 10.5281/zenodo.24784066
+    description: Version DOI of the v0.9.2 snapshot (current)
 repository-code: https://github.com/yyx-4113/piezo1-dfu-reanalysis
 keywords:
   - Piezo1

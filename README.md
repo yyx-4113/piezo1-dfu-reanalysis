@@ -7,7 +7,9 @@ Reproducible pipeline for the single-cell reanalysis manuscript:
 > Yongxin Yang (single author)
 >
 > **DOI (all versions)**: [10.5281/zenodo.24758671](https://doi.org/10.5281/zenodo.24758671) — concept DOI, stable across archived versions.
-> This snapshot (v0.9.2) is deposited on this tag; its version DOI is minted by Zenodo on release and recorded in `CITATION.cff` when available (v0.9.1 remains archived as [10.5281/zenodo.24774170](https://doi.org/10.5281/zenodo.24774170), v0.9.0 as [10.5281/zenodo.24773809](https://doi.org/10.5281/zenodo.24773809)).
+> This snapshot (v0.9.2) is deposited on this tag; its version DOI is [10.5281/zenodo.24784066](https://doi.org/10.5281/zenodo.24784066). Earlier versions: v0.9.1 [10.5281/zenodo.24774170](https://doi.org/10.5281/zenodo.24774170), v0.9.0 [10.5281/zenodo.24773809](https://doi.org/10.5281/zenodo.24773809).
+>
+> **Deposit note.** The archived v0.9.2 zip was captured at 13:08 UTC, before the manifest fix in commit `b1a36ab`; the tag was then moved onto that commit, so `git checkout v0.9.2` carries the corrected `SHA256SUMS.txt` (217 entries, every hash verified against its committed blob) while the archived zip still holds the earlier manifest, in which `output/g6/g6_run.log` was hashed with Windows line endings. Nothing else differs: the manuscript, tables and code are byte-identical between the two commits.
 
 ## Overview
 
