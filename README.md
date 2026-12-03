@@ -2,12 +2,12 @@
 
 Reproducible pipeline for the single-cell reanalysis manuscript:
 
-> **Senescence-associated programmes are attenuated in non-healing diabetic foot ulcer fibroblasts: a single-cohort reanalysis with external replication attempts**
+> **A SERPINE1-driven cell-cycle-arrest programme is attenuated in non-healing diabetic foot ulcer fibroblasts: a single-cohort reanalysis with external replication attempts**
 >
 > Yongxin Yang (single author)
 >
 > **DOI (all versions)**: [10.5281/zenodo.24758671](https://doi.org/10.5281/zenodo.24758671) — concept DOI, stable across archived versions.
-> This snapshot (v0.9.1) is deposited on this tag; its version DOI is minted by Zenodo on release and recorded in `CITATION.cff` when available (the v0.9.0 snapshot remains archived as [10.5281/zenodo.24773809](https://doi.org/10.5281/zenodo.24773809)).
+> This snapshot (v0.9.2) is deposited on this tag; its version DOI is minted by Zenodo on release and recorded in `CITATION.cff` when available (v0.9.1 remains archived as [10.5281/zenodo.24774170](https://doi.org/10.5281/zenodo.24774170), v0.9.0 as [10.5281/zenodo.24773809](https://doi.org/10.5281/zenodo.24773809)).
 
 ## Overview
 
@@ -68,7 +68,7 @@ Raw data are **not** redistributed here (GEO download required; see below). Raw 
 │   ├── config.py, run_all.sh      # entry point (MAX_PER_SAMPLE = None, pinned versions)
 │   ├── scripts/                   # pipeline as executed on the 128-core instance
 │   └── output_full/               # full-run tables and figures + Table_S6_fullrun_sensitivity.csv
-├── manuscript/                    # manuscript source (Markdown, v0.9.1; earlier drafts retained)
+├── manuscript/                    # manuscript source (Markdown, v0.9.2; earlier drafts retained)
 ├── data/                          # tracked: GSE165816_supplementary_dataset4_clinical.xlsx; (created by you) GEO downloads
 ├── MANIFEST.md                    # file inventory with roles
 ├── SHA256SUMS.txt                 # checksums of every tracked file
