@@ -3,9 +3,9 @@ message: >-
   If you use this reanalysis pipeline or its derived tables, please cite
   the manuscript and the source GEO datasets.
 title: >-
-  Senescence-associated programmes are attenuated in non-healing diabetic foot
-  ulcer fibroblasts: a single-cohort reanalysis with external replication
-  attempts
+  A SERPINE1-driven cell-cycle-arrest programme is attenuated in non-healing
+  diabetic foot ulcer fibroblasts: a single-cohort reanalysis with external
+  replication attempts
 authors:
   - family-names: Yang
     given-names: Yongxin
@@ -13,7 +13,7 @@ authors:
     affiliation: >-
       The Second Affiliated Hospital of Fujian University of Traditional
       Chinese Medicine, Fuzhou, Fujian 350003, China
-version: v0.9.0
+version: v0.9.1
 date-released: 2026-12-03
 license: MIT
 doi: 10.5281/zenodo.24758671

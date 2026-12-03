@@ -1,0 +1,65 @@
+D:\2026.11\机械应力下神经成纤维细胞，伤口难愈合\bioinfo\scripts\g6_01_detection_threshold_and_stress.py:79: FutureWarning: The argument inplace is deprecated and will be removed in the future. Use `out=False` instead of `inplace=True`.
+  sc.pp.calculate_qc_metrics(a, qc_vars=["mt"], percent_top=None,
+D:\2026.11\机械应力下神经成纤维细胞，伤口难愈合\bioinfo\scripts\g6_01_detection_threshold_and_stress.py:79: FutureWarning: The argument inplace is deprecated and will be removed in the future. Use `out=False` instead of `inplace=True`.
+  sc.pp.calculate_qc_metrics(a, qc_vars=["mt"], percent_top=None,
+D:\2026.11\机械应力下神经成纤维细胞，伤口难愈合\bioinfo\scripts\g6_01_detection_threshold_and_stress.py:79: FutureWarning: The argument inplace is deprecated and will be removed in the future. Use `out=False` instead of `inplace=True`.
+  sc.pp.calculate_qc_metrics(a, qc_vars=["mt"], percent_top=None,
+D:\2026.11\机械应力下神经成纤维细胞，伤口难愈合\bioinfo\scripts\g6_01_detection_threshold_and_stress.py:79: FutureWarning: The argument inplace is deprecated and will be removed in the future. Use `out=False` instead of `inplace=True`.
+  sc.pp.calculate_qc_metrics(a, qc_vars=["mt"], percent_top=None,
+D:\2026.11\机械应力下神经成纤维细胞，伤口难愈合\bioinfo\scripts\g6_01_detection_threshold_and_stress.py:79: FutureWarning: The argument inplace is deprecated and will be removed in the future. Use `out=False` instead of `inplace=True`.
+  sc.pp.calculate_qc_metrics(a, qc_vars=["mt"], percent_top=None,
+D:\2026.11\机械应力下神经成纤维细胞，伤口难愈合\bioinfo\scripts\g6_01_detection_threshold_and_stress.py:79: FutureWarning: The argument inplace is deprecated and will be removed in the future. Use `out=False` instead of `inplace=True`.
+  sc.pp.calculate_qc_metrics(a, qc_vars=["mt"], percent_top=None,
+D:\2026.11\机械应力下神经成纤维细胞，伤口难愈合\bioinfo\scripts\g6_01_detection_threshold_and_stress.py:79: FutureWarning: The argument inplace is deprecated and will be removed in the future. Use `out=False` instead of `inplace=True`.
+  sc.pp.calculate_qc_metrics(a, qc_vars=["mt"], percent_top=None,
+D:\2026.11\机械应力下神经成纤维细胞，伤口难愈合\bioinfo\scripts\g6_01_detection_threshold_and_stress.py:79: FutureWarning: The argument inplace is deprecated and will be removed in the future. Use `out=False` instead of `inplace=True`.
+  sc.pp.calculate_qc_metrics(a, qc_vars=["mt"], percent_top=None,
+D:\2026.11\机械应力下神经成纤维细胞，伤口难愈合\bioinfo\scripts\g6_01_detection_threshold_and_stress.py:79: FutureWarning: The argument inplace is deprecated and will be removed in the future. Use `out=False` instead of `inplace=True`.
+  sc.pp.calculate_qc_metrics(a, qc_vars=["mt"], percent_top=None,
+D:\2026.11\机械应力下神经成纤维细胞，伤口难愈合\bioinfo\scripts\g6_01_detection_threshold_and_stress.py:79: FutureWarning: The argument inplace is deprecated and will be removed in the future. Use `out=False` instead of `inplace=True`.
+  sc.pp.calculate_qc_metrics(a, qc_vars=["mt"], percent_top=None,
+D:\2026.11\机械应力下神经成纤维细胞，伤口难愈合\bioinfo\scripts\g6_01_detection_threshold_and_stress.py:79: FutureWarning: The argument inplace is deprecated and will be removed in the future. Use `out=False` instead of `inplace=True`.
+  sc.pp.calculate_qc_metrics(a, qc_vars=["mt"], percent_top=None,
+D:\2026.11\机械应力下神经成纤维细胞，伤口难愈合\bioinfo\scripts\g6_01_detection_threshold_and_stress.py:79: FutureWarning: The argument inplace is deprecated and will be removed in the future. Use `out=False` instead of `inplace=True`.
+  sc.pp.calculate_qc_metrics(a, qc_vars=["mt"], percent_top=None,
+D:\2026.11\机械应力下神经成纤维细胞，伤口难愈合\bioinfo\scripts\g6_01_detection_threshold_and_stress.py:79: FutureWarning: The argument inplace is deprecated and will be removed in the future. Use `out=False` instead of `inplace=True`.
+  sc.pp.calculate_qc_metrics(a, qc_vars=["mt"], percent_top=None,
+D:\2026.11\机械应力下神经成纤维细胞，伤口难愈合\bioinfo\scripts\g6_01_detection_threshold_and_stress.py:79: FutureWarning: The argument inplace is deprecated and will be removed in the future. Use `out=False` instead of `inplace=True`.
+  sc.pp.calculate_qc_metrics(a, qc_vars=["mt"], percent_top=None,
+D:\2026.11\机械应力下神经成纤维细胞，伤口难愈合\bioinfo\scripts\g6_01_detection_threshold_and_stress.py:109: FutureWarning: The argument score_name is deprecated and will be removed in the future. Use `out` instead.
+  sc.tl.score_genes(adata, gene_list=gin, score_name=f"l_{name}")
+D:\2026.11\机械应力下神经成纤维细胞，伤口难愈合\bioinfo\scripts\g6_01_detection_threshold_and_stress.py:109: FutureWarning: The argument score_name is deprecated and will be removed in the future. Use `out` instead.
+  sc.tl.score_genes(adata, gene_list=gin, score_name=f"l_{name}")
+D:\2026.11\机械应力下神经成纤维细胞，伤口难愈合\bioinfo\scripts\g6_01_detection_threshold_and_stress.py:109: FutureWarning: The argument score_name is deprecated and will be removed in the future. Use `out` instead.
+  sc.tl.score_genes(adata, gene_list=gin, score_name=f"l_{name}")
+D:\2026.11\机械应力下神经成纤维细胞，伤口难愈合\bioinfo\scripts\g6_01_detection_threshold_and_stress.py:109: FutureWarning: The argument score_name is deprecated and will be removed in the future. Use `out` instead.
+  sc.tl.score_genes(adata, gene_list=gin, score_name=f"l_{name}")
+D:\2026.11\机械应力下神经成纤维细胞，伤口难愈合\bioinfo\scripts\g6_01_detection_threshold_and_stress.py:109: FutureWarning: The argument score_name is deprecated and will be removed in the future. Use `out` instead.
+  sc.tl.score_genes(adata, gene_list=gin, score_name=f"l_{name}")
+D:\2026.11\机械应力下神经成纤维细胞，伤口难愈合\bioinfo\scripts\g6_01_detection_threshold_and_stress.py:109: FutureWarning: The argument score_name is deprecated and will be removed in the future. Use `out` instead.
+  sc.tl.score_genes(adata, gene_list=gin, score_name=f"l_{name}")
+D:\2026.11\机械应力下神经成纤维细胞，伤口难愈合\bioinfo\scripts\g6_01_detection_threshold_and_stress.py:109: FutureWarning: The argument score_name is deprecated and will be removed in the future. Use `out` instead.
+  sc.tl.score_genes(adata, gene_list=gin, score_name=f"l_{name}")
+D:\2026.11\机械应力下神经成纤维细胞，伤口难愈合\bioinfo\scripts\g6_01_detection_threshold_and_stress.py:109: FutureWarning: The argument score_name is deprecated and will be removed in the future. Use `out` instead.
+  sc.tl.score_genes(adata, gene_list=gin, score_name=f"l_{name}")
+DFU samples from archived per-sample table: 14 (9H/5NH)
+loaded+QC: 38838 cells across 14 samples
+fibroblasts (c3 lineage rule): 14418 cells
+aligned raw UMI table: (14418, 10) (fibroblasts x genes)
+A1 healers 9, non-healers 5
+
+A. PIEZO1+ fraction threshold sensitivity (discovery, 9H vs 5NH, exact MWU):
+ threshold_umis     denominator  n_healer  n_nonhealer  mean_frac_healer  mean_frac_nonhealer  u        p  rb_nonhealer_minus_healer
+              1 all_fibroblasts         9            5            0.1954               0.1357 13 0.239760                    -0.4222
+              1  mki67_negative         9            5            0.1806               0.1321 14 0.297702                    -0.3778
+              2 all_fibroblasts         9            5            0.0399               0.0204 12 0.189810                    -0.4667
+              2  mki67_negative         9            5            0.0341               0.0195 15 0.363636                    -0.3333
+              3 all_fibroblasts         9            5            0.0092               0.0046 12 0.189810                    -0.4667
+              3  mki67_negative         9            5            0.0067               0.0044 15 0.385602                    -0.3111
+   rb convention: positive = non-healer higher; original analysis used >=1 UMI.
+
+B. dissociation-stress score (8-gene IEG/HS panel, MKI67-negative fibroblasts, per-sample mean log1p):
+   median healer 1.9739 vs non-healer 1.7673; exact MWU p = 1.0000, rb(NH-H) = -0.02
+   external-cohort counterpart deferred (requires c3 pipeline re-run); exploratory, not load-bearing.
+
+written: D:\2026.11\机械应力下神经成纤维细胞，伤口难愈合\bioinfo\output\g6\g6_summary.txt

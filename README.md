@@ -7,7 +7,7 @@ Reproducible pipeline for the single-cell reanalysis manuscript:
 > Yongxin Yang (single author)
 >
 > **DOI (all versions)**: [10.5281/zenodo.24758671](https://doi.org/10.5281/zenodo.24758671) — concept DOI, stable across archived versions.
-> This snapshot (v0.9.0) is deposited on this tag; its version DOI is minted by Zenodo on release and recorded in `CITATION.cff` when available (the v0.8.9 snapshot remains archived as [10.5281/zenodo.24767599](https://doi.org/10.5281/zenodo.24767599)).
+> This snapshot (v0.9.1) is deposited on this tag; its version DOI is minted by Zenodo on release and recorded in `CITATION.cff` when available (the v0.9.0 snapshot remains archived as [10.5281/zenodo.24773809](https://doi.org/10.5281/zenodo.24773809)).
 
 ## Overview
 
@@ -64,7 +64,7 @@ Raw data are **not** redistributed here (GEO download required; see below). Raw 
 │   ├── config.py, run_all.sh      # entry point (MAX_PER_SAMPLE = None, pinned versions)
 │   ├── scripts/                   # pipeline as executed on the 128-core instance
 │   └── output_full/               # full-run tables and figures + Table_S6_fullrun_sensitivity.csv
-├── manuscript/                    # manuscript source (Markdown, v0.9.0; earlier drafts retained)
+├── manuscript/                    # manuscript source (Markdown, v0.9.1; earlier drafts retained)
 ├── data/                          # tracked: GSE165816_supplementary_dataset4_clinical.xlsx; (created by you) GEO downloads
 ├── MANIFEST.md                    # file inventory with roles
 ├── SHA256SUMS.txt                 # checksums of every tracked file
@@ -140,7 +140,7 @@ python scripts/c2_bulk_figure.py          # Fig5
 python scripts/c3_00_gate.py              # GSE231643 gate: species, QC, per-sample counts (no outcome test)
 python scripts/c3_01_replication.py       # GSE231643 prespecified replication + FigS1
 
-# Pre-submission evidence audits (v0.9.0); g1/g2/g3 additionally need the clinical xlsx under data/
+# Pre-submission evidence audits (v0.9.0) + round-1 review follow-ups (v0.9.1, g6); g1/g2/g3 additionally need the clinical xlsx under data/
 Rscript scripts/g1_00_export_genesets.R   # gene-set export (MSigDB snapshot via msigdbr, offline)
 python scripts/g1_01_gene_set_robustness.py  # G1: variants, LOO, single-gene, random null (~10 min)
 python scripts/g2_01_dilution_and_bulk.py    # G2: dilution demo + exploratory bulk SERPINE1
@@ -175,6 +175,7 @@ All random seeds are fixed (12345). Key derived outputs (already included in `ou
 - `output/g1/g1_variant_summary.csv` + `g1_single_gene_supplement.csv` + `g1_null_summary.txt` — **the arrest signal is SERPINE1-driven**: three published senescence signatures return the same direction but no significance (p = 0.52/0.24/0.70); removing SERPINE1 collapses the score (p = 0.364); only SERPINE1 separates outcomes (p = 0.007) while the other five panel genes do not (all p > 0.43); the six-gene result is nonetheless extreme against 200 random signatures (empirical p = 0.020). Protein-level follow-up should target PAI-1/SERPINE1, not p16/p21.
 - `output/g2/g2_dilution_demo.csv` + `g2_bulk_per_gene.csv` — **dilution account for the bulk nulls**: the same signature averaged over all cells instead of fibroblasts drops from rb 0.87 to 0.29 (p = 0.44); the signature is not fibroblast-specific (myeloid p = 0.029, endothelial p = 0.042). Post-hoc bulk SERPINE1 (exploratory, never counted as replication): GSE143735 remote forearm skin p = 0.0159, rb +1.00, three-cohort family BH q = 0.048; GSE134431 concordant p = 0.30; GSE269483 paired p = 1.00.
 - `output/g5/g5_paired_serpine1_by_piezo1.csv` + `g5_human_pooled_spearman.csv` — **cross-species conservation of the Piezo1–Serpine1 axis**: Serpine1 is higher in Piezo1+ than Piezo1− non-proliferating fibroblasts in 12/12 mouse samples (Wilcoxon p = 0.0005, the theoretical minimum); human same-calibre pooled Spearman +0.149 (p = 1.9e-62). Cdkn2a coupling is weak in both species. GSE326622 carries no healing outcome, so this is a descriptive conservation check, not a replication.
+- `output/g6/` — **round-1 review follow-ups (exploratory)**: `g6_piezo1_threshold_sensitivity_discovery.csv` (PIEZO1+ fraction recomputed from raw counts at ≥1/≥2/≥3 UMI — direction stable in every threshold × denominator combination, all p > 0.18; uncapped recomputation reproduces the main analysis in rank terms at the original threshold) and `g6_stress_per_sample_discovery.csv` (8-gene dissociation-stress score, no healing-outcome difference within the discovery cohort, exact p = 1.00; the external-cohort counterpart was not run). Script: `scripts/g6_01_detection_threshold_and_stress.py`; also fixes the stale 33-sample S7 row in `cloud_fullrun/output_full/b2/D2s_sensitivity_summary.csv` (now the 14-sample version consistent with Table_S6: statistic 14, p = 0.0134, q = 0.047).
 - `output/g4/g4_effect_size.csv` + `g4_power_table.csv` + `g4_binary_table.csv` — planning aid: primary endpoint Hedges g = 1.94 / rb = 0.911; balanced designs reach 0.8 power at n = 8/group; a binary p16-positive-rate endpoint would need ~2,407/group (not feasible). Subject to winner's-curse inflation; treat as lower bounds on n.
 
 ## Known caveats
