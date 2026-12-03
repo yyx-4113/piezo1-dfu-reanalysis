@@ -27,6 +27,8 @@ All text outputs are LF-terminated by construction.
 | `g4_01_effect_size_power.py` | Pre-submission evidence audit G4: Hedges g / rank-biserial, MDE of the existing 9-vs-5 design, power tables for balanced designs, binary-endpoint feasibility | planning only (no manuscript section) |
 | `g5_00_parallel_fetch.py` | Parallel 8-segment Range downloader for the GSE326622 RAW archive (1.1 GB) | 2.8 |
 | `g5_01_mouse_conservation.py` | Pre-submission evidence audit G5: mouse-wound scRNA (GSE326622) species gate, fibroblast annotation, Piezo1+ vs Piezo1- Serpine1/Cdkn1a/Cdkn2a per-sample tests, per-cell Spearman, human same-calibre pooled comparison | cross-species support for 3.3/4.1 wording |
+| `g6_01_detection_threshold_and_stress.py` | Round-1 review follow-up G6: PIEZO1-positive fraction recomputed from the raw UMI counts of GSE165816_RAW.tar at >=1/>=2/>=3 UMI, crossed with three denominators; 8-gene dissociation-stress score | 2.4 (iv)-(v), 3.2, 3.4 |
+| `g7_01_score_gene_control_archive.py` | Review follow-up G7 (R1-BIO-01): archives the control genes that `scanpy.tl.score_genes` actually drew (ctrl_size = 50 per expression bin) for every gene set that feeds a reported score, by wrapping scanpy's own bin sampler during a normal call; two gates require the b2 panels to reproduce the archived per-cell scores and the g1 variants to reproduce `g1_variant_summary.csv` | 2.3, 2.4 |
 
 ## output/b1/ — DRG derived tables
 
@@ -128,6 +130,31 @@ All text outputs are LF-terminated by construction.
 | **`g5_paired_serpine1_by_piezo1.csv`**, `g5_fibroblast_per_sample.csv` | **Piezo1+ vs Piezo1- non-proliferating fibroblast Serpine1: positive in 12/12 samples (Wilcoxon p = 0.0005, the theoretical minimum)** |
 | `g5_piezo1_gene_spearman.csv`, `g5_human_per_sample_spearman.csv`, **`g5_human_pooled_spearman.csv`** | per-cell Spearman(Piezo1, Serpine1/Cdkn1a/Cdkn2a); human discovery-cohort same-calibre pooled Serpine1 r = +0.149 (p = 1.9e-62) — direction and magnitude concordant across species; Cdkn2a weak in both |
 | `g5_summary.txt`, `g5_run.log` | decision summary and log (LF). GSE326622 raw data (1.1 GB) are not redistributed; download documented in README §2 |
+
+## output/g6/ — round-1 review follow-ups (detection threshold and dissociation stress)
+
+| File | Role |
+|---|---|
+| **`g6_piezo1_threshold_sensitivity_discovery.csv`** | PIEZO1-positive fibroblast fraction recomputed from the raw counts of `GSE165816_RAW.tar` (`expm1(X) * total / 1e4`), at >=1, >=2 and >=3 UMI, crossed with three denominators. Direction (non-healer lower) is stable in every combination; **all p > 0.18**, so the threshold choice does not create the original 13.7% vs 20.7% difference |
+| `g6_stress_per_sample_discovery.csv` | 8-gene dissociation-stress score (FOS, JUN, JUNB, EGR1, ATF3, DUSP1, HSPA1A, HSPA1B) per discovery sample: no healing-outcome difference (exact p = 1.00), so the arrest attenuation is not a dissociation artefact |
+| `g6_summary.txt`, `g6_run.log` | decision summary and run log (LF) |
+
+## output/g7/ — the control genes behind every `score_genes` score (R1-BIO-01)
+
+| File | Role |
+|---|---|
+| **`g7_control_genes.csv`** | long table of the control genes actually drawn: one row per (gene set, expression bin, rank within bin), 6,066 rows over 14 gene sets |
+| `g7_control_gene_sets.txt` | the same lists as one line per gene set (gene set, genes used, control count, control genes) — grep a single gene here |
+| `g7_summary.csv` | per gene set: genes requested vs present, bins used, control count, `v1_maxabsdiff_vs_stored` (b2 panels, must be 0) and `v2_maxabsdiff_vs_g1` (g1 variants, must be 0) |
+| `g7_provenance.json` | scanpy/numpy versions, sha256 of the h5ad the scores were computed on, and the pinned convention (ctrl_size 50, random_state 0, n_bins 25, ctrl_as_ref true, gene pool = `var_names`) |
+
+The lists are captured, not re-derived: `scanpy.tools._score_genes._score_genes_bins` is wrapped in place and the
+bins it yields during a normal `score_genes` call are recorded, so the archive contains the genes that produced the
+published scores. Two gates enforce this: the b2 panels reproduce the archived per-cell `s_*` columns exactly
+(max |delta| = 0) and the g1 variants reproduce `g1_variant_summary.csv` per-sample means exactly (max |delta| = 0).
+Note that 11 of the 14 listed SASP genes and 4 of the 5 YAP/TAZ genes are present in this matrix (MMP1, MMP3, MMP10
+and ANKRD1 are absent), which `n_genes_in_data` records for each set. The 200 random-draw signatures of G1 are not
+archived individually; they follow deterministically from seed 12345 and `g1_random_null.csv`.
 
 ## cloud_fullrun/ — full-cohort re-run without per-sample downsampling (Table S6 source)
 

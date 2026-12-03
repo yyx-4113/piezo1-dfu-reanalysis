@@ -27,7 +27,8 @@
 #   single-cohort observation, and no text claims or implies replication of the single-cell layer.
 #   Reproducibility package tag moved to v0.7.0.
 # v0.9 changes from v0.8.9 (author-approved, 2026-12-03). Three evidence-driven corrections, all
-#   traceable to new analyses rather than rewording:/n#   (a) The sample-independence claim in Methods 2.1 (and audit note 26) was WRONG. Supplementary
+#   traceable to new analyses rather than rewording:
+#   (a) The sample-independence claim in Methods 2.1 (and audit note 26) was WRONG. Supplementary
 #       Dataset 4 of the source study shows G4 and G23, G7 and G8, and G33 and G34 are two foot
 #       samples from the same patient each, so the 14 DFU samples come from 11 patients (7 healer
 #       patients vs 4 non-healer patients). This reconciles, rather than leaves unexplained, the
@@ -48,7 +49,7 @@
 #   outputs, reports and the archived clinical table
 #   (GSE165816_supplementary_dataset4_clinical.xlsx, sha256 f40c571a...) are deposited as
 #   reproducibility-package tag v0.9.0 (Release zip attached; Zenodo version DOI pending minting).
-# Reproducibility package: https://github.com/yyx-4113/piezo1-dfu-reanalysis (tag v0.7.0; SHA256SUMS.txt)
+# Reproducibility package: https://github.com/yyx-4113/piezo1-dfu-reanalysis (tag v0.9.1; SHA256SUMS.txt)
 #
 # Audit notes (inherited from v0.2/v0.4 — all corrections evidence-based):
 # (1) v0.1 headline statistic was a mis-attribution. Correct v0.2 value: two-sided Mann–Whitney
@@ -446,7 +447,9 @@
 #       baseline sentence (R2-STAT-01/BIO-01/BIO-04); "all p >= 0.19" corrected to "all p > 0.18"
 #       (min p = 0.1898; R2-STAT-03/BIO-04); Harmony residual-risk wording moved from compartment
 #       definition to subclustering (R2-BIO-02, both 2.2 and 4.4); duplicate 4.4 sentence removed;
-#       DAS pointers bumped to tag v0.9.1 with g1-g6 (R2-BIO-03). Retained with reasons:/n#       q = 0.0187 matches the deposited Table S6 value (R2-STAT-03). Deferred with reason:/n#       score_genes control-gene lists deposit (R1-BIO-01 partial — lists reproducible from
+#       DAS pointers bumped to tag v0.9.1 with g1-g6 (R2-BIO-03). Retained with reasons:
+#       q = 0.0187 matches the deposited Table S6 value (R2-STAT-03). Deferred with reason:
+#       score_genes control-gene lists deposit (R1-BIO-01 partial — lists reproducible from
 #       pinned code; will be added to the package in a later housekeeping release).
 #   Supplemental analyses executed in round 1.5 (g6, bioinfo/output/g6/, script
 #       bioinfo/scripts/g6_01_detection_threshold_and_stress.py): (A) PIEZO1 detection-threshold

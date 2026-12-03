@@ -1,0 +1,23 @@
+{
+  "script": "g7_01_score_gene_control_archive.py",
+  "scanpy_version": "1.13.0",
+  "numpy_version": "2.5.4",
+  "adata": "bioinfo/output/b2/DFU_fibroblasts_annotated.h5ad",
+  "adata_sha256": "521410c7932a87631206c984ee2df98a02263a2f68ac85ff9ec3698bb3e11add",
+  "convention": {
+    "function": "scanpy.tl.score_genes",
+    "ctrl_size": 50,
+    "random_state": 0,
+    "n_bins": 25,
+    "ctrl_as_ref": true,
+    "gene_pool": "adata.var_names",
+    "layer": "X (log1p)"
+  },
+  "captured_by": "in-place wrapper around scanpy.tools._score_genes._score_genes_bins",
+  "gates": {
+    "V1": "b2 panels reproduce archived s_* exactly (maxabsdiff == 0)",
+    "V2": "g1 variants reproduce g1_variant_summary per-sample means",
+    "V3": "control genes disjoint from the gene set"
+  },
+  "null_draws": "not archived; reproducible from seed 12345 + g1_random_null.csv via this script"
+}

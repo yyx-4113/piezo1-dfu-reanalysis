@@ -61,6 +61,22 @@ GitHub↔Zenodo 集成授权一次建立后持续有效（concept DOI 10.5281/ze
 - 铸好版本 DOI 后：记入 `CITATION.cff` 的 `identifiers`（description 标注对应 tag），重新生成 SHA256SUMS 并提交推送。
 - 核查版本 DOI 是否已铸：`https://zenodo.org/api/records/<concept_recid>` 看 `files[].key` 中的 zip 名与 `related_identifiers` 的 tree URL（curl 走代理访问 zenodo.org 可能 502，用浏览器直开即可）。
 
+## 4c. SHA256SUMS 必须与 tag 树逐条对齐（v0.9.1 实战教训）
+
+`SHA256SUMS.txt` 是"文件清单"，不是"我跑过 sha256sum"的纪念品。**每次打 tag 前重生成，并断言条目数等于 tag 树文件数减一（减去清单自身）**，否则清单会漏掉在它之后提交的文件。
+
+- 2026-12-03 教训：tag **v0.9.0** 的清单完整（201 条 / 树内 202 文件），但 **v0.9.1** 的清单只有 201 条，而树内已有 209 个文件——g6 四项产物、g6 脚本、稿件 v0.9.1 的 md 与 docx 共 7 项是清单重生成之后才提交的。清单本身没错，但"每个跟踪文件都在清单里"这句话在 v0.9.1 上不成立，而 `.zenodo.json` 的 notes 恰好这么写。
+- 后果面：审稿人若按名单核验不会报错（少列 ≠ 校验失败），**必须靠条目数比对才能发现**；因此这句话的可信度只能由计数门保证。
+- 打 tag 前的检查（两条都要过）：
+
+```bash
+git ls-files | grep -v '^SHA256SUMS.txt$' | xargs -d '\n' sha256sum > SHA256SUMS.txt
+test "$(grep -c . SHA256SUMS.txt)" -eq "$(($(git ls-tree -r --name-only HEAD | grep -c .) - 1))" && echo MANIFEST_COUNT_OK
+git status --short        # SHA256SUMS.txt 应已在同一提交内
+```
+
+- 已发布的 tag 不重写（Zenodo 已归档快照）。清单不全只能靠**下一个版本**修正，并让手稿 DAS 与 cover letter 都指向那个版本；在修正前，任何对外文本都**不要写具体文件数**。
+
 ## 5. 手稿数据可用性声明（DAS）联动
 
 投稿时手稿 §6 Data availability 写入**实名仓库 URL**：

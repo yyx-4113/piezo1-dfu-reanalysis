@@ -1,0 +1,16 @@
+2026-12-03 20:01:59,806 INFO fibroblasts: 12694 cells, 11876 genes, 33 samples
+2026-12-03 20:02:01,120 INFO V1 cell_cycle_arrest  maxabsdiff=0.0e+00  controls=300/6 bins
+2026-12-03 20:02:01,391 INFO V1 SASP               maxabsdiff=0.0e+00  controls=400/8 bins
+2026-12-03 20:02:01,642 INFO V1 YAP_targets        maxabsdiff=0.0e+00  controls=99/2 bins
+2026-12-03 20:02:01,870 INFO V1 piezo              maxabsdiff=0.0e+00  controls=50/1 bins
+2026-12-03 20:02:02,300 INFO V2 orig6              dmax=0.0e+00  U=2.0 p=0.003996  controls=300/6 bins
+2026-12-03 20:02:02,800 INFO V2 senmayo_125        dmax=0.0e+00  U=17.0 p=0.518482  controls=1136/23 bins
+2026-12-03 20:02:03,318 INFO V2 gobp_cellular_senescence dmax=0.0e+00  U=13.0 p=0.239760  controls=1092/22 bins
+2026-12-03 20:02:03,815 INFO V2 reactome_cellular_senescence dmax=0.0e+00  U=19.0 p=0.699301  controls=1189/24 bins
+2026-12-03 20:02:04,234 INFO V2 loo_CDKN1A         dmax=0.0e+00  U=0.0 p=0.000999  controls=250/5 bins
+2026-12-03 20:02:04,660 INFO V2 loo_CDKN2A         dmax=0.0e+00  U=2.0 p=0.003996  controls=250/5 bins
+2026-12-03 20:02:05,087 INFO V2 loo_CDKN2B         dmax=0.0e+00  U=3.0 p=0.006993  controls=250/5 bins
+2026-12-03 20:02:05,508 INFO V2 loo_TP53           dmax=0.0e+00  U=5.0 p=0.018981  controls=250/5 bins
+2026-12-03 20:02:05,938 INFO V2 loo_GLB1           dmax=0.0e+00  U=3.0 p=0.006993  controls=250/5 bins
+2026-12-03 20:02:06,361 INFO V2 loo_SERPINE1       dmax=0.0e+00  U=15.0 p=0.363636  controls=250/5 bins
+2026-12-03 20:02:06,720 INFO DONE: 14 gene sets, 6066 control-gene rows

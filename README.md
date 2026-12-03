@@ -47,7 +47,9 @@ Raw data are **not** redistributed here (GEO download required; see below). Raw 
 │   ├── g3_01_covariates.py           # G3 audit: independence correction, patient-level retest, covariates
 │   ├── g4_01_effect_size_power.py    # G4: effect sizes, MDE, power tables (planning only)
 │   ├── g5_00_parallel_fetch.py       # parallel 8-segment downloader (GSE326622, 1.1 GB)
-│   └── g5_01_mouse_conservation.py   # G5 audit: mouse Piezo1–Serpine1 conservation
+│   ├── g5_01_mouse_conservation.py   # G5 audit: mouse Piezo1–Serpine1 conservation
+│   ├── g6_01_detection_threshold_and_stress.py  # G6: PIEZO1 detection-threshold sensitivity + dissociation-stress score
+│   └── g7_01_score_gene_control_archive.py      # G7: archive the control genes that score_genes actually drew
 ├── output/
 │   ├── b1/                        # DRG QC tables, annotation counts, D1 co-expression tables
 │   ├── b2/                        # DFU QC tables, D2 tables, sensitivity-analysis summary
@@ -59,6 +61,8 @@ Raw data are **not** redistributed here (GEO download required; see below). Raw 
 │   ├── g3/                        # G3: independence audit, patient-level tests, covariates
 │   ├── g4/                        # G4: effect size, power tables
 │   ├── g5/                        # G5: mouse species gate, Piezo1+/- Serpine1, human pooled comparison
+│   ├── g6/                        # G6: detection-threshold sensitivity, dissociation-stress score
+│   ├── g7/                        # G7: score_genes control-gene archive (long table, per-set lists, gates)
 │   └── figures/                   # Fig1–Fig5 + FigS1 (300-dpi PNG + vector PDF)
 ├── cloud_fullrun/                 # full-cohort re-run without the per-sample cap (Table S6)
 │   ├── config.py, run_all.sh      # entry point (MAX_PER_SAMPLE = None, pinned versions)
@@ -147,6 +151,7 @@ python scripts/g2_01_dilution_and_bulk.py    # G2: dilution demo + exploratory b
 python scripts/g3_01_covariates.py           # G3: independence audit + patient-level retest + covariates
 python scripts/g4_01_effect_size_power.py    # G4: effect sizes and power tables
 python scripts/g5_01_mouse_conservation.py   # G5: cross-species conservation (needs GSE326622)
+python scripts/g7_01_score_gene_control_archive.py  # G7: control-gene archive (needs b2/DFU_fibroblasts_annotated.h5ad)
 ```
 
 The full-cohort re-run (no per-sample cap) is a separate entry point and does not overwrite the primary outputs:
@@ -176,6 +181,7 @@ All random seeds are fixed (12345). Key derived outputs (already included in `ou
 - `output/g2/g2_dilution_demo.csv` + `g2_bulk_per_gene.csv` — **dilution account for the bulk nulls**: the same signature averaged over all cells instead of fibroblasts drops from rb 0.87 to 0.29 (p = 0.44); the signature is not fibroblast-specific (myeloid p = 0.029, endothelial p = 0.042). Post-hoc bulk SERPINE1 (exploratory, never counted as replication): GSE143735 remote forearm skin p = 0.0159, rb +1.00, three-cohort family BH q = 0.048; GSE134431 concordant p = 0.30; GSE269483 paired p = 1.00.
 - `output/g5/g5_paired_serpine1_by_piezo1.csv` + `g5_human_pooled_spearman.csv` — **cross-species conservation of the Piezo1–Serpine1 axis**: Serpine1 is higher in Piezo1+ than Piezo1− non-proliferating fibroblasts in 12/12 mouse samples (Wilcoxon p = 0.0005, the theoretical minimum); human same-calibre pooled Spearman +0.149 (p = 1.9e-62). Cdkn2a coupling is weak in both species. GSE326622 carries no healing outcome, so this is a descriptive conservation check, not a replication.
 - `output/g6/` — **round-1 review follow-ups (exploratory)**: `g6_piezo1_threshold_sensitivity_discovery.csv` (PIEZO1+ fraction recomputed from raw counts at ≥1/≥2/≥3 UMI — direction stable in every threshold × denominator combination, all p > 0.18; uncapped recomputation reproduces the main analysis in rank terms at the original threshold) and `g6_stress_per_sample_discovery.csv` (8-gene dissociation-stress score, no healing-outcome difference within the discovery cohort, exact p = 1.00; the external-cohort counterpart was not run). Script: `scripts/g6_01_detection_threshold_and_stress.py`; also fixes the stale 33-sample S7 row in `cloud_fullrun/output_full/b2/D2s_sensitivity_summary.csv` (now the 14-sample version consistent with Table_S6: statistic 14, p = 0.0134, q = 0.047).
+- `output/g7/` — **the control genes that `score_genes` actually drew** (review follow-up R1-BIO-01). `score_genes` scores each cell as (mean of the gene set) − (mean of `ctrl_size` = 50 genes sampled from the same expression bin); those control genes were never written out, so the score was reproducible only in the sense that the code is pinned. This archive records them for every gene set that feeds a number in the paper (b2 arrest/SASP/YAP/Piezo1 panels; g1 orig6, SenMayo v2023.2, GO:BP, Reactome and the six leave-one-out variants): `g7_control_genes.csv` (long table with bin and rank), `g7_control_gene_sets.txt` (one line per set) and `g7_summary.csv` (gene counts, 50 per bin, gate results). The lists are captured by wrapping scanpy's own bin sampler during a normal `score_genes` call, not by re-implementing it, and two gates prove they are the ones used: the b2 panels reproduce the archived per-cell scores exactly (max |Δ| = 0) and the g1 variants reproduce `g1_variant_summary.csv` per-sample means exactly. The 200 random-draw signatures are not archived individually; they follow from seed 12345 and `g1_random_null.csv` under the same rule. Script: `scripts/g7_01_score_gene_control_archive.py`.
 - `output/g4/g4_effect_size.csv` + `g4_power_table.csv` + `g4_binary_table.csv` — planning aid: primary endpoint Hedges g = 1.94 / rb = 0.911; balanced designs reach 0.8 power at n = 8/group; a binary p16-positive-rate endpoint would need ~2,407/group (not feasible). Subject to winner's-curse inflation; treat as lower bounds on n.
 
 ## Known caveats
