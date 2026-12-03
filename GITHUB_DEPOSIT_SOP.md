@@ -52,6 +52,15 @@ git tag v0.2.x   # 递增版本号
 git push origin main --tags
 ```
 
+## 4b. Zenodo 版本 DOI（v0.9.0 实战教训）
+
+GitHub↔Zenodo 集成授权一次建立后持续有效（concept DOI 10.5281/zenodo.24758671 下各版本自动归档）。**每个新版本打 Release 前，必须先更新 `.zenodo.json`**：`version`、`notes`（"Version X corresponds to git tag vX"）、`description`（数字与稿件正文逐字同源，只写稿件有的数字；稿件没有的分析不得写入）。
+
+- 2026-12-03 教训：v0.9.0 Release 触发 Zenodo 归档时 `.zenodo.json` 仍停在 0.8.9，导致版本 DOI（10.5281/zenodo.24773809）的 `metadata.version` 与 notes 显示旧版号。文件名和关联 URL 正确（自动取自 Release tag），但元数据需手工修正。
+- **已发布记录的元数据可以在 Zenodo 网页端编辑**（Records → 打开该版本 → Edit → 保存；DOI 不变，metadata 更新）。
+- 铸好版本 DOI 后：记入 `CITATION.cff` 的 `identifiers`（description 标注对应 tag），重新生成 SHA256SUMS 并提交推送。
+- 核查版本 DOI 是否已铸：`https://zenodo.org/api/records/<concept_recid>` 看 `files[].key` 中的 zip 名与 `related_identifiers` 的 tree URL（curl 走代理访问 zenodo.org 可能 502，用浏览器直开即可）。
+
 ## 5. 手稿数据可用性声明（DAS）联动
 
 投稿时手稿 §6 Data availability 写入**实名仓库 URL**：
